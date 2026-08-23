@@ -586,7 +586,7 @@ nav {
   border: 1px solid var(--sage-mid);
   padding: 4px 10px; border-radius: 99px; margin-bottom: 10px;
 }
-.work-chip::before { content: '●'; color: var(--sage); font-size: 7px; }
+.work-chip::before { content: '✓'; color: var(--sage); font-size: 9px; font-weight: 700; }
 /* internship card in about */
 .internship-card {
   margin-top: 20px; padding: 22px 26px;
@@ -1179,7 +1179,7 @@ footer a:hover { color: var(--sage-dark); }
       <div>
         <div class="hero-badge">
           <span class="hero-badge-dot"></span>
-          Unity Dev Intern · Abhiwan Technologies
+          Abhiwan Technologies · Unity Intern · Completed Aug 2025
         </div>
 
         <h1 class="hero-name">
@@ -1194,9 +1194,9 @@ footer a:hover { color: var(--sage-dark); }
 
         <p class="hero-bio">
           <strong>Game Developer</strong> — specialising in gameplay programming and systems design with Unity and C#.<br><br>
-          Five shipped projects. Tight controls. Readable systems. The kind of feedback loop
+          Six projects shipped. Tight controls. Readable systems. The kind of feedback loop
           that makes you play one more run.<br><br>
-          Currently working as a <strong>Unity Developer at Abhiwan Technologies</strong>, Noida.
+          Completed a 3-month internship as a <strong>Unity Developer at Abhiwan Technologies</strong>, Noida.
         </p>
 
         <div class="hero-ctas">
@@ -1207,8 +1207,8 @@ footer a:hover { color: var(--sage-dark); }
 
       <div class="hero-stats">
         <div class="stat-box">
-          <div class="stat-num" data-count="5"><span class="n">0</span></div>
-          <div class="stat-lbl">Games Shipped</div>
+          <div class="stat-num" data-count="6"><span class="n">0</span></div>
+          <div class="stat-lbl">Projects Shipped</div>
         </div>
         <div class="stat-box">
           <div class="stat-num" data-count="2"><span class="n">0</span><span class="sup">+</span></div>
@@ -1241,6 +1241,7 @@ footer a:hover { color: var(--sage-dark); }
         <button class="chip" data-f="unity">Unity</button>
         <button class="chip" data-f="python">Python</button>
         <button class="chip" data-f="experimental">Experimental</button>
+        <button class="chip" data-f="ai-ml">AI / ML</button>
       </div>
     </div>
 
@@ -1288,8 +1289,29 @@ footer a:hover { color: var(--sage-dark); }
         </div>
       </div>
 
-      <!-- 03 Astro Blitz -->
-      <div class="gcard rv" data-cat="python" data-proj="astro" style="transition-delay:160ms">
+
+      <!-- 03 Autonomous 2D Racing AI -->
+      <div class="gcard rv" data-cat="ai-ml" data-proj="ai-racer" style="transition-delay:160ms">
+        <div class="gcard-media">
+          <video class="gv" muted loop playsinline preload="metadata">
+            <source src="videos/ai-racer.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="gcard-body">
+          <span class="attr-badge solo">Solo Project</span>
+          <div class="gcard-cat">Unity 6 · C# · ML-Agents · PPO · PyTorch</div>
+          <div class="gcard-title">Autonomous 2D Racing AI</div>
+          <p class="gcard-desc">An autonomous racing agent trained from scratch using Deep Reinforcement Learning. No waypoints, no scripted paths — just a PPO agent learning vehicle dynamics, throttle control, and high-speed cornering through trial and error across multiple circuit topologies.</p>
+          <div class="gcard-tags">
+            <span class="gtag">ML-Agents</span><span class="gtag">PPO</span>
+            <span class="gtag">PyTorch</span><span class="gtag">ONNX</span><span class="gtag">TensorBoard</span>
+          </div>
+          <span class="gcard-link">Open Case Study <span class="arrow">→</span></span>
+        </div>
+      </div>
+
+      <!-- 04 Astro Blitz -->
+      <div class="gcard rv" data-cat="python" data-proj="astro" style="transition-delay:240ms">
         <div class="gcard-media">
           <video class="gv" muted loop playsinline preload="metadata">
             <source src="videos/astro-blitz.mp4" type="video/mp4">
@@ -1307,24 +1329,7 @@ footer a:hover { color: var(--sage-dark); }
         </div>
       </div>
 
-      <!-- 04 Snow Surfer -->
-      <div class="gcard rv" data-cat="unity" data-proj="snow" style="transition-delay:240ms">
-        <div class="gcard-media">
-          <video class="gv" muted loop playsinline preload="metadata">
-            <source src="videos/snow-surfer.mp4" type="video/mp4">
-          </video>
-        </div>
-        <div class="gcard-body">
-          <span class="attr-badge solo">Solo · Coursework</span>
-          <div class="gcard-cat">Unity · C# · 2D</div>
-          <div class="gcard-title">Snow Surfer</div>
-          <p class="gcard-desc">Downhill snowboarding prototype with slope physics, Cinemachine tracking, multi-character selection, and crash particle FX. Built with Sprite Shape for organic terrain.</p>
-          <div class="gcard-tags">
-            <span class="gtag">Unity</span><span class="gtag">Cinemachine</span><span class="gtag">Sprite Shape</span>
-          </div>
-          <span class="gcard-link">Open Case Study <span class="arrow">→</span></span>
-        </div>
-      </div>
+
 
       <!-- 05 AR Stealth -->
       <div class="gcard rv" data-cat="experimental" data-proj="ar-stealth" style="transition-delay:320ms">
@@ -1340,6 +1345,25 @@ footer a:hover { color: var(--sage-dark); }
           <p class="gcard-desc">No keyboard. No mouse. Real-time gesture tracking via MediaPipe, bridged into Unity over UDP. Pinch to shoot, open palm to reload. NavMesh-driven enemy drones with sound detection.</p>
           <div class="gcard-tags">
             <span class="gtag">MediaPipe</span><span class="gtag">UDP</span><span class="gtag">NavMesh</span>
+          </div>
+          <span class="gcard-link">Open Case Study <span class="arrow">→</span></span>
+        </div>
+      </div>
+
+      <!-- 06 Snow Surfer — moved to last -->
+      <div class="gcard rv" data-cat="unity" data-proj="snow" style="transition-delay:400ms">
+        <div class="gcard-media">
+          <video class="gv" muted loop playsinline preload="metadata">
+            <source src="videos/snow-surfer.mp4" type="video/mp4">
+          </video>
+        </div>
+        <div class="gcard-body">
+          <span class="attr-badge solo">Solo · Coursework</span>
+          <div class="gcard-cat">Unity · C# · 2D</div>
+          <div class="gcard-title">Snow Surfer</div>
+          <p class="gcard-desc">Downhill snowboarding prototype with slope physics, Cinemachine tracking, multi-character selection, and crash particle FX. Built with Sprite Shape for organic terrain.</p>
+          <div class="gcard-tags">
+            <span class="gtag">Unity</span><span class="gtag">Cinemachine</span><span class="gtag">Sprite Shape</span>
           </div>
           <span class="gcard-link">Open Case Study <span class="arrow">→</span></span>
         </div>
@@ -1365,19 +1389,21 @@ footer a:hover { color: var(--sage-dark); }
           <em>Shipping anyway.</em>
         </div>
         <p class="about-p">
-          I'm a <strong>21-year-old game developer</strong> doing B.Tech
+          I'm a <strong>22-year-old game developer</strong> studying B.Tech
           Computer Science with an AI specialisation at the Institute of
-          Advanced Research. Two years in, four games done.
+          Advanced Research. Recently completed a 3-month internship at
+          <strong>Abhiwan Technologies</strong> as a Unity Developer — my
+          first time working inside a real production pipeline.
         </p>
         <p class="about-p">
           My focus is always <strong>gameplay feel</strong> — the thing that
           makes a control feel responsive, a hit feel satisfying, a run
-          worth retrying. Every project starts with one mechanic and
-          builds until it's something I'd actually want to play.
+          worth retrying. Six projects shipped, two engines, one language
+          that started everything: Python.
         </p>
         <p class="about-p">
-          Looking for my <strong>first internship</strong> — somewhere
-          I can work in a real pipeline and grow fast.
+          Always looking for the next challenge — whether that's a harder
+          system to ship, a game jam deadline, or a team worth learning from.
         </p>
 
         <div class="edu-card rv">
@@ -1387,11 +1413,11 @@ footer a:hover { color: var(--sage-dark); }
         </div>
 
         <div class="internship-card rv">
-          <div class="work-chip">Currently Active</div>
+          <div class="work-chip">Completed · Aug 21, 2025</div>
           <div class="ic-role">Unity Developer Intern</div>
           <div class="ic-meta">
             <strong>Abhiwan Technologies</strong> · Noida, India<br>
-            3-Month Contract · 2025<br>
+            June – August 2025 · 3 Months<br>
             Android Game UI · Unity 6 · Safe Area Handling · Canvas Scaler
           </div>
         </div>
@@ -1454,15 +1480,15 @@ footer a:hover { color: var(--sage-dark); }
           <div class="tl-item">
             <div class="tl-yr">2025</div>
             <div class="tl-body">
-              <div class="tl-title">First Industry Role</div>
-              <div class="tl-text">Joined <strong>Abhiwan Technologies</strong> as a Unity Developer Intern. First real production pipeline — Android UI, safe area handling, Canvas Scaler.</div>
+              <div class="tl-title">Abhiwan Technologies — Intern</div>
+              <div class="tl-text">June–Aug 2025. Built Android game UI inside a real production pipeline — safe area handling, Canvas Scaler, Unity 6. <strong>Completed Aug 21.</strong></div>
             </div>
           </div>
           <div class="tl-item">
             <div class="tl-yr">2026</div>
             <div class="tl-body">
-              <div class="tl-title">LinkedOut — Game Jam</div>
-              <div class="tl-text">Built and shipped <strong>LinkedOut</strong> for the GameDevTV 2026 Jam. Placed 593/833. Written, built, debugged, and deployed in 72 hours — while surviving uni exam season.</div>
+              <div class="tl-title">LinkedOut + AI Racer — 2026</div>
+              <div class="tl-text">Shipped <strong>LinkedOut</strong> (GameDevTV Jam, 593/833). Built <strong>Autonomous 2D Racing AI</strong> — PPO agent achieving zero-shot generalization across multi-track topologies.</div>
             </div>
           </div>
         </div>
@@ -1508,9 +1534,9 @@ footer a:hover { color: var(--sage-dark); }
       <!-- STAT: Games Shipped — s3, single row, no gap -->
       <div class="bc s3 rv ink-bg" style="transition-delay:50ms">
         <div class="bc-big" style="color:var(--cream); font-size:3.6rem">
-          <span class="c-num" data-to="5">0</span>
+          <span class="c-num" data-to="6">0</span>
         </div>
-        <div class="bc-label" style="color:rgba(247,243,236,0.9); font-size:0.95rem; margin-top:8px">Games Shipped</div>
+        <div class="bc-label" style="color:rgba(247,243,236,0.9); font-size:0.95rem; margin-top:8px">Projects Shipped</div>
         <div class="bc-sub" style="color:rgba(247,243,236,0.35); margin-top:4px">Published &amp; playable</div>
       </div>
 
@@ -1640,16 +1666,24 @@ footer a:hover { color: var(--sage-dark); }
         <div class="bc-desc" style="margin-top:10px">Used in the Hand-Tracked Stealth FPS — enemy drones that chase, detect sound, and switch attack states in real time.</div>
       </div>
 
-      <!-- NEXT PROJECT — s6, row 5 -->
-      <div class="bc s6 rv dashed" style="transition-delay:260ms">
-        <div class="bc-icon bc-icon-sm" style="opacity:0.4; color:var(--ink-4)">
+      <!-- ROW 5: ML / AI -->
+      <div class="bc s6 rv" style="transition-delay:260ms">
+        <div class="bc-icon bc-icon-sm">
           <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" width="22" height="22">
-            <line x1="12" y1="5" x2="12" y2="19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
-            <line x1="5" y1="12" x2="19" y2="12" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+            <circle cx="12" cy="12" r="2" fill="currentColor"/>
+            <circle cx="4"  cy="6"  r="1.5" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="20" cy="6"  r="1.5" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="4"  cy="18" r="1.5" stroke="currentColor" stroke-width="1.2"/>
+            <circle cx="20" cy="18" r="1.5" stroke="currentColor" stroke-width="1.2"/>
+            <line x1="5.5"  y1="6.5"  x2="10.5" y2="11.5" stroke="currentColor" stroke-width="1"/>
+            <line x1="18.5" y1="6.5"  x2="13.5" y2="11.5" stroke="currentColor" stroke-width="1"/>
+            <line x1="5.5"  y1="17.5" x2="10.5" y2="12.5" stroke="currentColor" stroke-width="1"/>
+            <line x1="18.5" y1="17.5" x2="13.5" y2="12.5" stroke="currentColor" stroke-width="1"/>
           </svg>
         </div>
-        <div class="bc-label" style="color:var(--ink-4)">Next Project</div>
-        <div class="bc-sub" style="margin-top:4px">In development — check back soon</div>
+        <div class="bc-label">Machine Learning</div>
+        <div class="bc-sub" style="margin-top:4px">ML-Agents · PPO · PyTorch · ONNX</div>
+        <div class="bc-desc" style="margin-top:10px">Applied RL to autonomous vehicle control. Designed reward functions, tuned hyperparameters, and analysed training convergence via TensorBoard.</div>
       </div>
 
     </div>
@@ -1671,7 +1705,7 @@ footer a:hover { color: var(--sage-dark); }
           Got a role<br><em>worth building for?</em>
         </div>
         <p class="contact-blurb">
-          I'm open to internships, part-time roles, and game-jam
+          I'm open to full-time roles, part-time contracts, and game-jam
           collabs. Send something real and I'll reply the same way —
           usually within 24 hours.
         </p>
@@ -1716,7 +1750,7 @@ footer a:hover { color: var(--sage-dark); }
         </div>
 
         <div class="contact-status">
-          <span class="ok">●</span> Status: open to internships<br>
+          <span class="ok">●</span> Status: open to full-time / part-time roles<br>
           <span class="ok">●</span> Response time: ~24 hours<br>
           <span class="ok">●</span> Location: India · Remote OK
         </div>
@@ -1871,7 +1905,7 @@ const PROJ = {
     screens: [
       { src: 'screenshots/astro-gameplay.png', label: 'Side-scrolling gameplay' },
       { src: 'screenshots/astro-enemies.png',  label: 'Enemy bullet patterns' },
-      { src: 'screenshots/astro-menu.png',    label: 'Main Menu' },
+      { src: 'screenshots/astro-combo.png',    label: 'Combo multiplier system' },
       { src: 'screenshots/astro-death.png',    label: 'Death and restart screen' }
     ],
     video: 'videos/astro-blitz.mp4',
@@ -1911,10 +1945,10 @@ const PROJ = {
     tags: ['Unity','C#','2D','Cinemachine','Sprite Shape'],
     impact: 'First Unity project I pushed beyond the course requirements. The base course structure was there, but I rewrote the player controller, added the character selection system, and tuned the Cinemachine rig independently — treating it as a real project rather than following along.',
     screens: [
-      { src: 'screenshots/snow-gameplay.png',   label: 'Uphill gameplay' },
+      { src: 'screenshots/snow-gameplay.png',   label: 'Downhill gameplay' },
       { src: 'screenshots/snow-character.png',  label: 'Character selection screen' },
-      { src: 'screenshots/snow-win.png',      label: 'Win particle FX' },
-      { src: 'screenshots/snow-jump.png',    label: 'Stunts' }
+      { src: 'screenshots/snow-crash.png',      label: 'Crash particle FX' },
+      { src: 'screenshots/snow-terrain.png',    label: 'Sprite Shape terrain' }
     ],
     video: 'videos/snow-surfer.mp4',
     what: "Downhill snowboarding prototype. Slope physics, multi-character selection, particle-driven crash FX, and a Cinemachine camera that keeps up with the speed without jitter. The course provided the structural skeleton — the feel, the camera, and the character system came from me going off-script.",
@@ -1946,6 +1980,49 @@ const PROJ = {
     ],
     platform: 'PC (Windows)'
   },
+  'ai-racer': {
+    kicker: 'Unity 6 · C# · ML-Agents · PPO · PyTorch · TensorBoard · ONNX',
+    title: 'Autonomous 2D Racing AI',
+    attribution: 'Solo project — reinforcement learning agent trained from scratch',
+    tags: ['Unity 6','C#','ML-Agents','PPO','PyTorch','ONNX','TensorBoard'],
+    impact: 'Through architectural upgrades and reward function tuning, the final model (codenamed Reaper) shaved approximately 500ms off the baseline lap record across complex multi-track topologies. Achieved reliable zero-shot driving across distinct circuit layouts — high-speed ovals and tight technical chicanes — in both forward and reverse directions, with no track-specific scripting.',
+    screens: [
+      { src: 'screenshots/racer-oval.png',       label: 'High-speed oval — top-down view' },
+      { src: 'screenshots/racer-chicane.png',     label: 'Technical chicane generalisation' },
+      { src: 'screenshots/racer-tensorboard.png', label: 'TensorBoard reward convergence graph' },
+      { src: 'screenshots/racer-sensors.png',     label: 'RayPerceptionSensor2D visualised' }
+    ],
+    video: 'videos/ai-racer.mp4',
+    what: 'An autonomous racing agent trained entirely through Deep Reinforcement Learning using Proximal Policy Optimization. The agent receives no waypoints, no splines, and no scripted pathfinding — only continuous sensory input and reward signals. It learns vehicle dynamics, throttle moderation, and high-speed cornering from trial and error across multiple circuit topologies. Built in Unity 6 using the ML-Agents Toolkit with a PyTorch backend and ONNX runtime for inference.',
+    gameplay: [
+      'Action space: 2D continuous vector — steering torque [-1.0, 1.0] and linear acceleration / braking [-1.0, 1.0]',
+      'Sensory input: 5-directional RayPerceptionSensor2D producing 33 observation inputs for wall and barrier detection',
+      'Vector observations: local-space velocity, lateral slip magnitude, yaw rate, normalised checkpoint distance, signed target angle',
+      'Multiple circuit topologies — sweeping high-momentum ovals and tight low-speed chicanes requiring threshold braking',
+      'Automated forward and reverse spawn randomisation to prevent the agent overfitting to a single track direction',
+      'Real-time checkpoint tracking with dynamic lap timing and sector splits'
+    ],
+    tech: [
+      'Engine & ML stack: Unity 6, Unity ML-Agents Toolkit, C#, PyTorch, ONNX Runtime',
+      'Algorithm: Proximal Policy Optimization with Generalized Advantage Estimation',
+      'Reward function: dense potential-based forward progress shaping, corner-aware speed bonuses that penalise high throttle at large steering angles, step penalties, and terminal collision penalties',
+      'Custom telemetry integration via Unity StatsRecorder feeding into TensorBoard — tracked domain-specific metrics (CheckpointsReached, crash coordinate heatmaps) rather than relying on cumulative reward curves alone',
+      'Explicit velocity-overwrite physics model in FixedUpdate: calculates forward velocity vectors and isolates lateral friction independently, ensuring deterministic simulation without residual momentum bleed between frames',
+      'Direction-aware checkpoint validator using dot product between vehicle heading and checkpoint normal — replaced raw index increments to eliminate false-positive episode terminations at steep drift angles'
+    ],
+    challenges: [
+      'Multi-track training plateau: agent reached local optimum at ~1.5M steps, maximising oval rewards while accepting wall penalties on chicanes. Solved by expanding the sensor from 4 to 5 rays (33 observation features) for greater lateral resolution, and introducing a corner-scaled speed penalty that forced the policy to discover threshold braking',
+      'Physics jitter from additive forces: AddForce / AddTorque caused residual lateral momentum to bleed between frames, producing uncontrollable sliding and non-deterministic training runs. Fixed by switching to an explicit velocity-overwrite model in FixedUpdate that calculates and applies velocity directly, isolating lateral friction independently',
+      'Checkpoint false-terminations: symmetrical checkpoint triggers caused false-positive episode endings at steep drift angles, skewing TensorBoard reward metrics. Rewrote the checkpoint manager with direction-aware validation using the dot product between vehicle heading and checkpoint normal'
+    ],
+    learned: [
+      'Dense potential-based reward shaping dramatically outperforms sparse rewards for continuous control tasks — providing closing-delta feedback per step reduced early exploration time significantly compared to only rewarding completed laps',
+      'Diagnostic domain metrics beat raw reward graphs: cumulative reward curves masked the real training behaviour. CheckpointsReached counts and crash heatmaps gave a far more accurate picture of policy convergence',
+      'Decoupling physics from visuals is essential for RL training throughput — minimal, deterministic simulation prevents physics quirks and rendering overhead from degrading training stability',
+      'Reward engineering is iterative: the corner-aware speed penalty required multiple training runs and TensorBoard analysis to calibrate without causing the agent to brake excessively on straight sections'
+    ],
+    platform: 'PC (Windows) — Unity 6 simulation with ONNX inference runtime'
+  },
   'ar-stealth': {
     kicker: 'Unity · Python · MediaPipe · UDP · Computer Vision',
     title: 'Hand-Tracked Stealth FPS',
@@ -1955,8 +2032,8 @@ const PROJ = {
     screens: [
       { src: 'screenshots/ar-hands.png',    label: 'Hand landmark tracking overlay' },
       { src: 'screenshots/ar-gameplay.png', label: 'FPS gameplay view' },
-      { src: 'screenshots/ar-path.png',    label: 'Enemy NavMesh pathfinding' },
-      { src: 'screenshots/ar-enemy.png',     label: 'Enemy State-Machine AI architecture' }
+      { src: 'screenshots/ar-enemy.png',    label: 'Enemy NavMesh pathfinding' },
+      { src: 'screenshots/ar-arch.png',     label: 'Python → UDP → Unity architecture' }
     ],
     video: 'videos/ar-stealth.mp4',
     what: "No keyboard. No mouse. Just your hands. Real-time webcam gesture tracking via Google MediaPipe bridges into Unity over a custom UDP socket. Pinch to shoot. Open palm to reload. Peace sign to swap weapons. Enemy drones use NavMesh pathfinding and detect sound to hunt the player.",
