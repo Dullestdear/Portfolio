@@ -703,6 +703,19 @@ nav {
   font-family: var(--font-m); font-size: 10px; font-weight: 500;
   color: var(--sage); width: 24px; flex-shrink: 0; padding-top: 3px;
 }
+.cert-link {
+  margin-left: auto; flex-shrink: 0;
+  font-family: var(--font-m); font-size: 11px; font-weight: 500;
+  color: var(--sage); text-decoration: none;
+  padding: 4px 8px; border: 1px solid var(--sage-mid);
+  border-radius: var(--r); background: var(--sage-light);
+  transition: all var(--t1); align-self: center;
+}
+.cert-link:hover {
+  background: var(--sage); color: #fff; border-color: var(--sage);
+  transform: translateY(-1px); box-shadow: 0 3px 10px rgba(74,124,89,0.2);
+}
+[data-theme="dark"] .cert-link { background: rgba(90,154,108,0.12); }
 .cert-n { font-size: 0.9rem; font-weight: 600; color: var(--ink); margin-bottom: 3px; }
 .cert-s { font-size: 0.78rem; color: var(--ink-4); font-family: var(--font-m); letter-spacing: 0.04em; }
 
@@ -1426,12 +1439,21 @@ footer a:hover { color: var(--sage-dark); }
           <div class="cert-item">
             <div class="cert-num">01</div>
             <div>
+              <div class="cert-n">Unity Developer Intern — Completion Certificate</div>
+              <div class="cert-s">Abhiwan Technologies · Jun – Aug 2025</div>
+            </div>
+            <a href="https://drive.google.com/drive/folders/1NscLViXcOvy532O5r_WwToKjQgupCpG8?usp=sharing"
+               target="_blank" rel="noopener" class="cert-link" title="View Certificate">↗</a>
+          </div>
+          <div class="cert-item">
+            <div class="cert-num">02</div>
+            <div>
               <div class="cert-n">Complete Guide to Game Design</div>
               <div class="cert-s">HP Gaming Garage · EDX</div>
             </div>
           </div>
           <div class="cert-item">
-            <div class="cert-num">02</div>
+            <div class="cert-num">03</div>
             <div>
               <div class="cert-n">Complete C# Unity 2D Game Development</div>
               <div class="cert-s">GameDev.tv · Udemy</div>
