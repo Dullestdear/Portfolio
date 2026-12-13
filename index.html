@@ -3,482 +3,24 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prakhar Bhatnagar — Game Developer</title>
-<meta name="description" content="Prakhar Bhatnagar is a game developer who turns imagination into interactive experiences. Ideas become experiences.">
+<title>Game Designer &amp; Artist — Prakhar Bhatnagar</title>
+<meta name="description" content="Games, art and design notes by Prakhar Bhatnagar. Play Ghostly Rides and LinkedOut, or explore enemy patterns in Astro Blitz.">
 <meta name="theme-color" content="#101F22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
-<script>
-/* image fallback chain, registered before any <img> loads: images/*.jpg -> screenshots/*.png -> live site -> hide */
-(function () {
-  var LIVE = 'https://dullestdear.github.io/Portfolio/';
-  document.addEventListener('error', function (e) {
-    var t = e.target; if (!t || t.tagName !== 'IMG') return;
-    var s = t.getAttribute('src') || '', st = +(t.getAttribute('data-fb') || 0);
-    if (!s) return;   // an image with no source yet is not a failure
-    if (st === 0 && /^images\/.+\.jpg$/.test(s)) { t.setAttribute('data-fb', '1'); t.src = s.replace('images/', 'screenshots/').replace(/\.jpg$/, '.png'); }
-    else if (st <= 1 && /^screenshots\//.test(s)) { t.setAttribute('data-fb', '2'); t.src = LIVE + s; }
-    else { t.style.display = 'none'; }
-  }, true);
-})();
-</script>
-<noscript><style>.rv,.hero .hero-fade{opacity:1!important;translate:none!important}.ln>span{transform:none!important}</style></noscript>
-<style>
-/* ═════════════════════════════════════════
-   CREATIVE NOCTURNE — design tokens
-═════════════════════════════════════════ */
-:root {
-  --ink: #101F22;
-  --teal: #183B3D;
-  --jade: #367C78;
-  --paper: #F2EBDD;
-  --paper-2: #E4DBC6;
-  --coral: #F07855;
-  --lime: #D5D96B;
-
-  --on-dark: rgba(242, 235, 221, .76);   /* body copy on ink / teal */
-  --on-light: rgba(16, 31, 34, .76);     /* body copy on paper */
-  --rule-dark: rgba(242, 235, 221, .16);
-  --rule-light: rgba(16, 31, 34, .16);
-
-  --f-head: 'Space Grotesk', system-ui, sans-serif;
-  --f-serif: 'Fraunces', Georgia, serif;
-  --f-body: 'DM Sans', system-ui, sans-serif;
-
-  --ease: cubic-bezier(.16, 1, .3, 1);
-  --ease-io: cubic-bezier(.7, 0, .2, 1);
-  --cut: clamp(36px, 5.2vw, 84px);
-  --pad: clamp(20px, 5vw, 72px);
-}
-
-*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
-html { scroll-behavior: smooth; scroll-padding-top: 72px; -webkit-text-size-adjust: 100%; }
-body {
-  background: var(--ink); color: var(--paper);
-  font: 400 17px/1.65 var(--f-body);
-  overflow-x: hidden; -webkit-font-smoothing: antialiased;
-}
-body.locked { overflow: hidden; }
-img, svg, video { display: block; max-width: 100%; }
-a { color: inherit; text-decoration: none; }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-ul { list-style: none; }
-::selection { background: var(--coral); color: var(--ink); }
-:focus-visible { outline: 2px solid var(--lime); outline-offset: 3px; }
-.light :focus-visible, [data-nav="light"] :focus-visible, .detail :focus-visible { outline-color: var(--ink); }
-.sr-only:focus { position: fixed; left: 16px; top: 12px; width: auto; height: auto; margin: 0; clip: auto; z-index: 9500; background: var(--lime); color: var(--ink); padding: 10px 14px; font: 600 12px var(--f-head); letter-spacing: .12em; text-transform: uppercase; }
-.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
-
-/* film grain — a static noise tile, no animation */
-body::after {
-  content: ''; position: fixed; inset: 0; z-index: 9000; pointer-events: none; opacity: .07;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
-}
-
-.wrap { width: min(1240px, 100% - 2 * var(--pad)); margin-inline: auto; position: relative; }
-
-/* ═════════ type helpers ═════════ */
-.eyebrow { font: 600 12px/1 var(--f-head); letter-spacing: .18em; text-transform: uppercase; display: inline-flex; align-items: center; gap: 10px; }
-.eyebrow::before { content: ''; width: 26px; height: 2px; background: currentColor; }
-.serif { font-family: var(--f-serif); font-style: italic; font-weight: 400; letter-spacing: -.01em; }
-.h-xl { font: 600 clamp(2.6rem, 6.6vw, 6.4rem)/.95 var(--f-head); letter-spacing: -.04em; }
-.h-lg { font: 600 clamp(2rem, 4.4vw, 4rem)/1 var(--f-head); letter-spacing: -.035em; }
-
-/* masked line reveal */
-.ln { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
-.ln > span { display: inline-block; transform: translateY(108%); transition: transform 1.05s var(--ease); transition-delay: calc(var(--i, 0) * 90ms + var(--d, 0ms)); }
-.reveal.in .ln > span, .hero-ready .ln > span { transform: none; }
-
-.rv { opacity: 0; translate: 0 26px; transition: opacity .8s var(--ease), translate .9s var(--ease); transition-delay: var(--rd, 0ms); }
-.rv.in { opacity: 1; translate: 0 0; }
-
-/* ═════════ NAV ═════════ */
-.nav {
-  position: fixed; inset: 0 0 auto 0; z-index: 800;
-  display: flex; align-items: center; justify-content: space-between; gap: 24px;
-  padding: 16px max(var(--pad), calc((100vw - 1240px) / 2)); color: var(--paper);
-  background: rgba(16, 31, 34, .94);
-  transition: color .4s, background .4s;
-}
-.nav.at-top { background: transparent; }
-.nav[data-tone="light"] { color: var(--ink); background: rgba(242, 235, 221, .94); }
-.nav[data-tone="light"].at-top { background: transparent; }
-.mark { font: 700 17px/1 var(--f-head); letter-spacing: .08em; }
-.mark i { font-style: normal; color: var(--coral); }
-.nav-main { display: flex; gap: clamp(18px, 2.6vw, 36px); }
-.nav a, .menu-btn { font: 500 12.5px/1 var(--f-head); letter-spacing: .14em; text-transform: uppercase; position: relative; }
-.nav-main a::after, .nav-soc a::after { content: ''; position: absolute; left: 0; right: 0; bottom: -7px; height: 2px; background: var(--coral); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease); }
-.nav-main a:hover::after, .nav-main a.on::after, .nav-soc a:hover::after { transform: scaleX(1); }
-.nav-soc { display: flex; align-items: center; gap: clamp(12px, 1.6vw, 22px); padding-left: clamp(14px, 2vw, 28px); border-left: 1px solid currentColor; border-color: color-mix(in srgb, currentColor 30%, transparent); }
-.nav-soc a { font-size: 11px; opacity: .8; transition: opacity .2s; }
-.nav-soc a:hover { opacity: 1; }
-.nav-soc .resume { opacity: 1; padding: 8px 12px; border: 1.5px solid currentColor; border-radius: 2px; transition: background .25s, color .25s; }
-.nav-soc .resume:hover { background: var(--coral); border-color: var(--coral); color: var(--ink); }
-.nav-soc .resume::after { display: none; }
-.menu-btn { display: none; }
-
-.menu {
-  position: fixed; inset: 0; z-index: 790; background: var(--ink); color: var(--paper);
-  padding: 96px var(--pad) 40px; display: flex; flex-direction: column; justify-content: space-between;
-  clip-path: inset(0 0 100% 0); transition: clip-path .7s var(--ease-io); visibility: hidden;
-}
-.menu.open { clip-path: inset(0); visibility: visible; }
-.menu-links a { display: block; font: 600 clamp(2.4rem, 11vw, 4rem)/1.1 var(--f-head); letter-spacing: -.03em; padding: 6px 0; }
-.menu-links a span { color: var(--coral); font: italic 400 .5em var(--f-serif); margin-right: 12px; }
-.menu-soc { display: flex; flex-wrap: wrap; gap: 10px 22px; font: 500 12px var(--f-head); letter-spacing: .14em; text-transform: uppercase; color: var(--on-dark); }
-
-/* ═════════ BUTTONS ═════════ */
-.btn { display: inline-flex; align-items: center; gap: 12px; font: 600 13px/1 var(--f-head); letter-spacing: .12em; text-transform: uppercase; padding: 17px 24px; border-radius: 2px; position: relative; overflow: hidden; isolation: isolate; transition: color .3s; }
-.btn svg { width: 18px; height: 18px; transition: transform .45s var(--ease); }
-.btn:hover svg { transform: translateX(5px); }
-.btn-coral { background: var(--coral); color: var(--ink); }
-.btn-coral::before { content: ''; position: absolute; inset: 0; background: var(--lime); transform: translateY(101%); transition: transform .45s var(--ease); z-index: -1; }
-.btn-coral:hover::before { transform: none; }
-.btn-line { padding-inline: 4px; border-bottom: 2px solid currentColor; border-radius: 0; padding-bottom: 8px; padding-top: 8px; }
-.btn-line:hover { color: var(--coral); }
-.link { font: 600 12px/1 var(--f-head); letter-spacing: .14em; text-transform: uppercase; display: inline-flex; gap: 8px; align-items: center; padding: 10px 0; border-bottom: 1.5px solid currentColor; transition: color .25s, gap .35s var(--ease); }
-.link:hover { gap: 14px; color: var(--coral); }
-.light .link:hover { color: #B8431F; }
-
-/* ═════════ CURSOR ═════════ */
-.cur { position: fixed; top: 0; left: 0; z-index: 9999; pointer-events: none; display: none; }
-@media (hover: hover) and (pointer: fine) {
-  .cur { display: block; }
-  body.has-cur, body.has-cur a, body.has-cur button { cursor: none; }
-}
-.cur-dot { position: absolute; width: 8px; height: 8px; margin: -4px 0 0 -4px; border-radius: 50%; background: var(--coral); }
-.cur-ring {
-  position: absolute; width: 38px; height: 38px; margin: -19px 0 0 -19px; border-radius: 50%;
-  border: 1.5px solid var(--lime); display: grid; place-items: center;
-  transition: width .45s var(--ease), height .45s var(--ease), margin .45s var(--ease), background .3s, border-color .3s;
-  font: 700 11px/1 var(--f-head); letter-spacing: .14em; color: var(--ink);
-}
-.cur-ring span { opacity: 0; transition: opacity .2s; }
-.cur.is-view .cur-ring { width: 92px; height: 92px; margin: -46px 0 0 -46px; background: var(--coral); border-color: var(--coral); }
-.cur.is-view .cur-ring span { opacity: 1; }
-.cur.is-view .cur-dot { opacity: 0; }
-.cur.is-link .cur-ring { width: 56px; height: 56px; margin: -28px 0 0 -28px; }
-.cur.on-light .cur-ring { border-color: var(--ink); }
-
-/* ═════════ sections + diagonal joins ═════════ */
-.sec { position: relative; padding: calc(var(--cut) + clamp(72px, 9vw, 130px)) 0 clamp(88px, 10vw, 140px); }
-.cut-a { clip-path: polygon(0 var(--cut), 100% 0, 100% 100%, 0 100%); margin-top: calc(var(--cut) * -1); }
-.cut-b { clip-path: polygon(0 0, 100% var(--cut), 100% 100%, 0 100%); margin-top: calc(var(--cut) * -1); }
-.dark { background: var(--ink); color: var(--paper); }
-.teal { background: var(--teal); color: var(--paper); }
-.light { background: var(--paper); color: var(--ink); }
-.jade { background: var(--jade); color: var(--paper); }
-:where(.dark, .teal, .jade) p { color: var(--on-dark); }
-:where(.light) p { color: var(--on-light); }
-.big-num { font: 700 clamp(9rem, 22vw, 20rem)/.8 var(--f-head); letter-spacing: -.06em; position: absolute; pointer-events: none; user-select: none; z-index: 0; }
-
-/* ═════════ HERO ═════════ */
-.hero { min-height: 100svh; padding: 120px 0 90px; display: flex; align-items: center; position: relative; overflow: hidden; }
-.hero-grid { display: grid; grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: 24px; align-items: center; width: min(1240px, 100% - 2 * var(--pad)); margin-inline: auto; }
-.hero-copy { grid-column: 1 / 9; position: relative; z-index: 3; }
-.hero-name { font: 600 clamp(1.1rem, 1.8vw, 1.5rem)/1 var(--f-head); letter-spacing: -.01em; }
-.hero-roles { margin: 10px 0 clamp(22px, 4vh, 40px); color: var(--lime); font: 600 12px/1.4 var(--f-head); letter-spacing: .18em; text-transform: uppercase; }
-.hero h1 { font: 600 clamp(2.7rem, 6.2vw, 6.5rem)/.96 var(--f-head); letter-spacing: -.045em; }
-.hero h1 em { font: italic 400 1.04em var(--f-serif); letter-spacing: -.03em; color: var(--coral); padding-right: .06em; }
-.hero-sub { max-width: 34em; margin: clamp(24px, 4vh, 40px) 0 clamp(28px, 4.5vh, 44px); font-size: clamp(1rem, 1.2vw, 1.15rem); }
-.hero-cta { display: flex; flex-wrap: wrap; align-items: center; gap: 14px 30px; }
-.hero-art { grid-column: 9 / 13; position: relative; z-index: 2; justify-self: end; width: min(100%, 400px); }
-.poster { position: relative; rotate: -3deg; transition: rotate .8s var(--ease); }
-.poster::before { content: ''; position: absolute; inset: 0; background: var(--coral); translate: 16px 16px; }
-.poster-frame { position: relative; border: 9px solid var(--paper); background: var(--teal); aspect-ratio: 4 / 5; overflow: hidden; }
-.poster-frame img { width: 100%; height: 100%; object-fit: cover; object-position: 50% 72%; }
-.print-b { position: absolute; z-index: 3; left: -22%; top: 56%; width: 54%; aspect-ratio: 3 / 2; border: 7px solid var(--paper); background: var(--ink); rotate: 7deg; box-shadow: 10px 10px 0 var(--ink); overflow: hidden; }
-.print-b img { width: 100%; height: 100%; object-fit: cover; }
-@media (max-width: 960px) { .print-b { left: -6%; top: auto; bottom: 6%; width: 46%; } }
-.sticker { position: absolute; z-index: 4; width: 92px; height: 92px; right: -34px; top: -30px; color: var(--lime); }
-.sticker .spin { transform-origin: 50% 50%; animation: spin 26s linear infinite; }
-.sticker text { font: 700 9.5px var(--f-head); letter-spacing: .2em; fill: var(--ink); text-transform: uppercase; }
-@keyframes spin { to { transform: rotate(360deg); } }
-.fig { position: absolute; z-index: 4; left: -18%; bottom: -34px; display: flex; align-items: flex-end; gap: 6px; color: var(--paper); font: italic 400 15px/1.2 var(--f-serif); rotate: 2deg; width: 70%; }
-.fig svg { width: 64px; height: 44px; flex: none; overflow: visible; }
-.fig path { stroke-dasharray: 160; stroke-dashoffset: 160; transition: stroke-dashoffset 1.4s var(--ease) 1.4s; }
-.hero-ready .fig path { stroke-dashoffset: 0; }
-.scroll-cue { position: absolute; left: var(--pad); bottom: 28px; z-index: 3; display: flex; align-items: center; gap: 12px; font: 600 11px var(--f-head); letter-spacing: .2em; text-transform: uppercase; color: var(--on-dark); }
-.scroll-cue::before { content: ''; width: 44px; height: 2px; background: var(--coral); }
-.hero .hero-fade { opacity: 0; translate: 0 22px; transition: opacity .9s var(--ease), translate 1s var(--ease); transition-delay: calc(var(--d, 0) * 1ms); }
-.hero-ready .hero-fade { opacity: 1; translate: 0 0; }
-
-/* ═════════ WORK ═════════ */
-.work-intro { padding-bottom: calc(var(--cut) + clamp(40px, 5vw, 70px)); }
-.work-intro .wrap { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: end; }
-.work-intro h2 { grid-column: 1 / 9; }
-.work-intro h2 em { font: italic 400 1.04em var(--f-serif); color: var(--lime); letter-spacing: -.03em; }
-.work-intro p { grid-column: 9 / 13; max-width: 26em; }
-
-.media { position: relative; overflow: hidden; background: var(--teal); isolation: isolate; }
-.media .art, .media video { position: absolute; inset: 0; width: 100%; height: 100%; }
-.media .shot { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform 1.3s var(--ease); }
-.media .art { transition: transform 1.3s var(--ease); }
-.media video { object-fit: cover; opacity: 0; transition: opacity .6s; z-index: 1; }
-.media.playing video { opacity: 1; }
-.media:hover .art, .media:hover .shot { transform: scale(1.05); }
-.media-tag { display: none; position: absolute; left: 14px; bottom: 14px; z-index: 2; font: 600 10px/1 var(--f-head); letter-spacing: .16em; text-transform: uppercase; background: var(--ink); color: var(--lime); padding: 8px 10px; }
-.media.has-video .media-tag { display: none; }
-[data-open] { cursor: pointer; }
-
-.stack { display: flex; flex-wrap: wrap; gap: 8px; margin: 22px 0 28px; }
-.stack li { font: 600 11px/1 var(--f-head); letter-spacing: .1em; text-transform: uppercase; padding: 8px 10px; border: 1.5px solid currentColor; border-radius: 2px; }
-.links { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
-
-/* 01 — featured: dark, overlapping plate */
-.p1 .big-num { right: calc(var(--pad) - 1vw); top: calc(var(--cut) + 8px); -webkit-text-stroke: 2px var(--jade); color: transparent; }
-.p1-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; position: relative; z-index: 1; }
-.p1 .media { grid-column: 1 / 9; aspect-ratio: 4 / 3; clip-path: polygon(0 0, 93% 0, 100% 9%, 100% 100%, 0 100%); }
-.p1-copy { grid-column: 8 / 13; align-self: end; background: var(--teal); padding: clamp(26px, 3vw, 44px); margin: 0 0 -34px; position: relative; z-index: 2; box-shadow: 14px 14px 0 var(--coral); }
-.p1-copy h3 { font: 600 clamp(2.2rem, 4.2vw, 3.8rem)/.98 var(--f-head); letter-spacing: -.04em; margin: 16px 0 6px; }
-.genre { font: italic 400 1.15rem var(--f-serif); color: var(--lime); margin-bottom: 14px; }
-.badge { background: var(--lime); color: var(--ink); padding: 6px 9px; letter-spacing: .14em; font-size: 11px; }
-.badge::before { display: none; }
-
-.p1 .media, .p1-copy, .p3 .media, .p3-copy { grid-row: 1; }
-
-/* 02 — paper, tilted print */
-.p2 .big-num { right: calc(var(--pad) - 2vw); top: calc(var(--cut) + 20px); color: var(--coral); }
-.p2-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: center; position: relative; z-index: 1; }
-.p2-copy { grid-column: 1 / 6; position: relative; z-index: 2; }
-.p2-copy h3 { font: 600 clamp(2.2rem, 4.2vw, 3.8rem)/.98 var(--f-head); letter-spacing: -.04em; margin: 16px 0 6px; }
-.p2 .genre { color: #B8431F; }
-.p2 .stack li { background: var(--lime); border-color: var(--lime); color: var(--ink); }
-.p2-print { grid-column: 6 / 13; rotate: 1.6deg; padding: 12px; background: var(--ink); box-shadow: 16px 16px 0 var(--coral); position: relative; z-index: 1; margin-right: 16px; }
-.p2-print .media { aspect-ratio: 16 / 10; }
-
-/* 03 — jade, diagonal banner + plate */
-.p3 .big-num { right: calc(var(--pad) - 1vw); top: calc(var(--cut) + 8px); color: var(--teal); }
-.p3-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; align-items: start; position: relative; z-index: 1; }
-.p3 .media { grid-column: 1 / 8; aspect-ratio: 16 / 11; clip-path: polygon(0 0, 100% 0, 100% 84%, 0 100%); }
-.p3-copy { grid-column: 7 / 13; align-self: end; background: var(--teal); padding: clamp(26px, 3vw, 44px); position: relative; z-index: 2; margin: 0 0 -54px -20px; box-shadow: 14px 14px 0 var(--ink); }
-.p3-copy h3 { font: 600 clamp(2.2rem, 4.2vw, 3.8rem)/.98 var(--f-head); letter-spacing: -.04em; margin: 16px 0 6px; }
-
-/* experiments index */
-.more { padding-top: calc(var(--cut) + clamp(60px, 8vw, 110px)); }
-.more-head { display: flex; justify-content: space-between; align-items: baseline; gap: 20px; flex-wrap: wrap; margin-bottom: 40px; }
-.more-head h3 { font: 600 clamp(1.8rem, 3.4vw, 3rem)/1 var(--f-head); letter-spacing: -.035em; }
-.more-head h3 em { font: italic 400 1.05em var(--f-serif); color: var(--coral); }
-.index { border-top: 1.5px solid var(--rule-dark); }
-.index li { border-bottom: 1.5px solid var(--rule-dark); }
-.row { width: 100%; text-align: left; display: grid; grid-template-columns: 70px minmax(0, 1.1fr) minmax(0, 1.5fr) 40px; gap: 20px; align-items: center; padding: clamp(20px, 2.6vw, 34px) 12px; position: relative; isolation: isolate; overflow: hidden; transition: color .35s; }
-.row::before { content: ''; position: absolute; inset: 0; background: var(--paper); transform: scaleY(0); transform-origin: bottom; transition: transform .5s var(--ease); z-index: -1; }
-.row:hover, .row:focus-visible { color: var(--ink); }
-.row:hover::before, .row:focus-visible::before { transform: none; }
-.row .n { font: italic 400 1.2rem var(--f-serif); color: var(--coral); }
-.row .t { font: 600 clamp(1.4rem, 2.6vw, 2.3rem)/1.1 var(--f-head); letter-spacing: -.03em; }
-.row .m { font-size: .95rem; color: inherit; opacity: .8; }
-.row .a { justify-self: end; font: 400 1.6rem var(--f-head); transition: translate .45s var(--ease); }
-.row:hover .a { translate: 6px -6px; }
-.peek { position: fixed; top: 0; left: 0; z-index: 700; width: 280px; aspect-ratio: 3 / 2; pointer-events: none; border: 6px solid var(--paper); background: var(--teal); opacity: 0; scale: .8; rotate: -4deg; transition: opacity .3s, scale .5s var(--ease); overflow: hidden; display: none; }
-.peek.on { opacity: 1; scale: 1; }
-.peek svg { width: 100%; height: 100%; }
-@media (hover: hover) and (pointer: fine) { .peek { display: block; } }
-
-/* ═════════ ABOUT ═════════ */
-.about .big-num { font-size: clamp(7rem, 13vw, 12rem); right: calc(var(--pad) - 1vw); top: calc(var(--cut) - 6px); color: transparent; -webkit-text-stroke: 2px var(--rule-light); }
-.about-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; position: relative; z-index: 1; }
-.about-lead { grid-column: 1 / 8; }
-.about-lead h2 { margin: 18px 0 clamp(26px, 4vw, 44px); }
-.about-lead h2 em { font: italic 400 1.04em var(--f-serif); color: #B8431F; letter-spacing: -.03em; }
-.about-lead p { font-size: 1.08rem; max-width: 36em; margin-bottom: 20px; }
-.about-lead p strong { color: var(--ink); font-weight: 600; }
-.about-side { grid-column: 9 / 13; padding-top: 8px; }
-.notes { margin-bottom: 38px; }
-.notes li { display: flex; align-items: baseline; gap: 14px; padding: 14px 0; border-bottom: 1.5px solid var(--rule-light); font: 600 1.05rem/1.3 var(--f-head); letter-spacing: -.01em; }
-.notes li span { font: italic 400 1.05rem var(--f-serif); color: #B8431F; min-width: 78px; }
-.notes li:first-child { border-top: 1.5px solid var(--rule-light); }
-.facts { display: grid; gap: 22px; }
-.facts dt { font: 600 11px/1 var(--f-head); letter-spacing: .18em; text-transform: uppercase; color: #B8431F; margin-bottom: 8px; }
-.facts dd { color: var(--on-light); font-size: .98rem; line-height: 1.55; }
-.facts dd b { color: var(--ink); font-weight: 600; }
-.facts a { border-bottom: 1.5px solid currentColor; }
-.facts a:hover { color: #B8431F; }
-.pull { grid-column: 1 / 13; margin-top: clamp(48px, 7vw, 90px); display: flex; gap: 24px; align-items: flex-start; }
-.pull blockquote { font: italic 400 clamp(1.5rem, 3vw, 2.6rem)/1.2 var(--f-serif); letter-spacing: -.02em; max-width: 22em; color: var(--ink); }
-.pull blockquote b { font-weight: 400; background: var(--lime); padding: 0 .15em; }
-.pull svg { width: 74px; flex: none; color: var(--coral); margin-top: 10px; }
-
-/* ═════════ SKILLS ═════════ */
-.skills .wrap > header { display: flex; justify-content: space-between; align-items: flex-end; gap: 20px; flex-wrap: wrap; margin-bottom: clamp(36px, 5vw, 64px); }
-.skills h2 em { font: italic 400 1.04em var(--f-serif); color: var(--lime); letter-spacing: -.03em; }
-.sk-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
-.sk-col h3 { font: italic 400 1.35rem var(--f-serif); color: var(--coral); padding-bottom: 14px; border-bottom: 1.5px solid var(--rule-dark); margin-bottom: 8px; }
-.sk-col li { font: 600 clamp(1.3rem, 2.2vw, 1.9rem)/1.2 var(--f-head); letter-spacing: -.03em; padding: 12px 0; border-bottom: 1.5px solid var(--rule-dark); display: flex; justify-content: space-between; align-items: baseline; gap: 12px; transition: padding .45s var(--ease), color .25s; }
-.sk-col li small { font: 500 11px var(--f-head); letter-spacing: .12em; text-transform: uppercase; color: var(--on-dark); opacity: .0; transition: opacity .3s; }
-.sk-col li:hover { padding-left: 14px; color: var(--lime); }
-.sk-col li:hover small { opacity: 1; }
-.also { margin-top: clamp(36px, 5vw, 60px); font-size: .98rem; max-width: 52em; }
-.also b { font: 600 11px var(--f-head); letter-spacing: .18em; text-transform: uppercase; color: var(--lime); margin-right: 10px; }
-
-/* ═════════ CONTACT ═════════ */
-.contact .big-num { left: calc(var(--pad) - 1vw); bottom: -4vw; color: transparent; -webkit-text-stroke: 2px var(--teal); }
-.contact-grid { display: grid; grid-template-columns: repeat(12, 1fr); gap: 24px; position: relative; z-index: 1; }
-.contact h2 { grid-column: 1 / 13; max-width: 12em; margin: 18px 0 clamp(36px, 5vw, 64px); }
-.contact h2 em { font: italic 400 1.04em var(--f-serif); color: var(--coral); letter-spacing: -.03em; }
-.mail { grid-column: 1 / 8; font: 600 clamp(1.2rem, 2.8vw, 2.5rem)/1.1 var(--f-head); letter-spacing: -.03em; align-self: start; word-break: break-word; }
-.mail > a { border-bottom: 3px solid var(--coral); transition: color .3s; }
-.mail > a:hover { color: var(--lime); }
-.mail small { display: block; margin-bottom: 14px; font: 600 11px var(--f-head); letter-spacing: .18em; text-transform: uppercase; color: var(--lime); }
-.c-links { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 12px 28px; }
-.form { grid-column: 8 / 13; display: grid; gap: 18px; align-content: start; }
-.form label { display: grid; gap: 8px; font: 600 11px var(--f-head); letter-spacing: .16em; text-transform: uppercase; color: var(--lime); }
-.form input, .form textarea { font: 400 1rem var(--f-body); color: var(--paper); background: transparent; border: 0; border-bottom: 1.5px solid var(--rule-dark); padding: 10px 0; border-radius: 0; text-transform: none; letter-spacing: 0; transition: border-color .3s; }
-.form textarea { min-height: 96px; resize: vertical; }
-.form input:focus, .form textarea:focus { outline: none; border-color: var(--coral); }
-.form .btn { justify-self: start; border: 0; }
-footer { background: var(--ink); color: var(--on-dark); padding: 28px 0 36px; border-top: 1.5px solid var(--rule-dark); position: relative; z-index: 2; }
-footer .wrap { display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap; font: 500 12px var(--f-head); letter-spacing: .14em; text-transform: uppercase; }
-footer em { font: italic 400 15px var(--f-serif); text-transform: none; letter-spacing: 0; color: var(--lime); }
-
-/* ═════════ DETAIL VIEW ═════════ */
-.detail {
-  position: fixed; inset: 0; z-index: 1000; background: var(--paper); color: var(--ink); overflow-y: auto; overscroll-behavior: contain;
-  clip-path: circle(0% at var(--cx, 50%) var(--cy, 50%)); transition: clip-path .85s var(--ease-io);
-}
-.detail.open { clip-path: circle(150% at var(--cx, 50%) var(--cy, 50%)); }
-.detail[hidden] { display: none; }
-.detail-bar { position: sticky; top: 0; z-index: 3; display: flex; justify-content: space-between; align-items: center; padding: 16px var(--pad); background: rgba(242, 235, 221, .94); border-bottom: 1.5px solid var(--rule-light); }
-.detail-bar .mark { color: var(--ink); }
-.detail-close { display: inline-flex; align-items: center; gap: 12px; font: 600 12px var(--f-head); letter-spacing: .16em; text-transform: uppercase; }
-.detail-close i { position: relative; width: 32px; height: 32px; border: 1.5px solid var(--ink); border-radius: 50%; transition: background .3s, rotate .5s var(--ease); }
-.detail-close i::before, .detail-close i::after { content: ''; position: absolute; left: 50%; top: 50%; width: 14px; height: 2px; background: var(--ink); translate: -50% -50%; rotate: 45deg; transition: background .3s; }
-.detail-close i::after { rotate: -45deg; }
-.detail-close:hover i { background: var(--coral); border-color: var(--coral); rotate: 90deg; }
-.detail-in { width: min(1120px, 100% - 2 * var(--pad)); margin: 0 auto; padding: clamp(36px, 6vw, 80px) 0 120px; }
-.d-eyebrow { color: #B8431F; }
-.d-title { font: 700 clamp(2.8rem, 9vw, 8rem)/.9 var(--f-head); letter-spacing: -.055em; margin: 22px 0 12px; }
-.d-genre { font: italic 400 clamp(1.2rem, 2.2vw, 1.8rem) var(--f-serif); color: #B8431F; }
-.d-lead { font-size: clamp(1.1rem, 1.6vw, 1.4rem); line-height: 1.5; max-width: 34em; margin: 28px 0 30px; color: var(--ink); }
-.d-meta { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
-.d-meta li { font: 600 11px/1 var(--f-head); letter-spacing: .1em; text-transform: uppercase; padding: 8px 10px; background: var(--lime); border-radius: 2px; }
-.d-media { aspect-ratio: 16 / 10; border: 9px solid var(--ink); margin: 10px 0 clamp(36px, 5vw, 64px); }
-.d-impact { background: var(--ink); color: var(--paper); padding: clamp(24px, 3vw, 40px); margin-bottom: clamp(36px, 5vw, 64px); box-shadow: 12px 12px 0 var(--coral); }
-.d-impact b { display: block; font: 600 11px var(--f-head); letter-spacing: .18em; text-transform: uppercase; color: var(--lime); margin-bottom: 12px; }
-.d-impact p { color: var(--paper); font-size: 1.15rem; line-height: 1.55; }
-.d-cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(28px, 4vw, 64px); }
-.d-sec h3 { font: italic 400 1.5rem var(--f-serif); color: #B8431F; padding-bottom: 12px; border-bottom: 1.5px solid var(--rule-light); margin-bottom: 14px; }
-.d-sec li { padding: 9px 0 9px 22px; position: relative; color: var(--on-light); line-height: 1.55; }
-.d-sec li::before { content: ''; position: absolute; left: 0; top: 1.05em; width: 10px; height: 2px; background: var(--coral); }
-.d-sec p { margin-bottom: 14px; color: var(--on-light); }
-.d-sec.wide { grid-column: 1 / -1; }
-.d-links { display: flex; flex-wrap: wrap; gap: 16px 28px; margin-top: 44px; align-items: center; }
-
-/* ═════════ RESPONSIVE ═════════ */
-@media (max-width: 1180px) { .nav-soc a:not(.resume) { display: none; } }
-@media (max-width: 960px) {
-  .nav-main, .nav-soc { display: none; }
-  .menu-btn { display: inline-flex; align-items: center; gap: 10px; }
-  .menu-btn::after { content: ''; width: 26px; height: 2px; background: currentColor; box-shadow: 0 7px 0 currentColor; margin-bottom: 7px; }
-  .hero { padding-top: 104px; }
-  .hero-copy, .hero-art { grid-column: 1 / -1; }
-  .hero-art { justify-self: start; margin-top: 70px; width: min(78%, 340px); margin-left: 8px; }
-  .fig { left: 3%; bottom: -66px; width: 80%; }
-  .hero-art { margin-bottom: 56px; }
-  .work-intro h2, .work-intro p { grid-column: 1 / -1; }
-  .p1 .media, .p1-copy, .p2-copy, .p2-print, .p3 .media, .p3-copy { grid-column: 1 / -1; grid-row: auto; }
-  .p1 .big-num, .p2 .big-num, .p3 .big-num { font-size: 6rem; top: calc(var(--cut) - 8px); }
-  .p1-copy { margin: -40px 12px 0 12px; box-shadow: 10px 10px 0 var(--coral); }
-  .p2-print { margin-right: 10px; order: -1; }
-  .p3-copy { margin: -40px 0 0 12px; align-self: stretch; box-shadow: 10px 10px 0 var(--ink); }
-  .about-lead, .about-side { grid-column: 1 / -1; }
-  .about-side { margin-top: 40px; }
-  .sk-grid { grid-template-columns: 1fr; }
-  .mail, .form { grid-column: 1 / -1; }
-  .form { margin-top: 36px; }
-  .row { grid-template-columns: 44px minmax(0, 1fr) 30px; }
-  .row .m { grid-column: 2 / 3; grid-row: 2; }
-  .row .a { grid-row: 1; grid-column: 3; }
-  .d-cols { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
-  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; transition-delay: 0ms !important; }
-  .ln > span { transform: none; }
-  .rv, .hero .hero-fade { opacity: 1; translate: none; }
-  .fig path { stroke-dashoffset: 0; }
-  .detail { clip-path: none; opacity: 0; transition: opacity .2s; }
-  .detail.open { opacity: 1; }
-}
-
-/* featured stat line (Racing AI) */
-.statline { display: flex; flex-wrap: wrap; gap: 14px 34px; margin: 22px 0 0; }
-.statline dt { font: 700 clamp(1.5rem, 2.4vw, 2rem)/1 var(--f-head); letter-spacing: -.03em; color: var(--lime); }
-.statline dd { font-size: .88rem; color: var(--on-dark); margin-top: 6px; max-width: 14em; line-height: 1.35; }
-
-/* hero: current role */
-.hero-now { position: absolute; right: max(var(--pad), calc((100vw - 1240px) / 2)); bottom: 28px; z-index: 3; display: flex; align-items: center; gap: 10px; font: 600 11px/1.3 var(--f-head); letter-spacing: .16em; text-transform: uppercase; color: var(--on-dark); }
-.hero-now i { width: 8px; height: 8px; border-radius: 50%; background: var(--lime); flex: none; }
-@media (max-width: 960px) { .hero-now { display: none; } }
-
-/* peek image */
-.peek img { width: 100%; height: 100%; object-fit: cover; }
-
-/* detail gallery + video */
-.d-media video { object-fit: contain; background: var(--ink); }
-.d-media { aspect-ratio: 16 / 9; }
-.d-gallery { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 18px; }
-.d-shot { text-align: left; display: block; width: 100%; }
-.d-shot .frame { display: block; aspect-ratio: 16 / 10; overflow: hidden; border: 6px solid var(--ink); background: var(--ink); }
-.d-shot img { width: 100%; height: 100%; object-fit: cover; transition: transform .9s var(--ease); }
-.d-shot:hover img { transform: scale(1.05); }
-.d-shot figcaption, .d-shot span.cap { display: block; padding-top: 10px; font: italic 400 1rem/1.3 var(--f-serif); color: var(--on-light); }
-.lightbox { position: fixed; inset: 0; z-index: 1100; background: rgba(16, 31, 34, .96); display: grid; place-items: center; align-content: center; gap: 14px; padding: 4vw; }
-.lightbox[hidden] { display: none; }
-.lightbox img { max-width: 100%; max-height: 80vh; border: 6px solid var(--paper); background: var(--ink); }
-.lightbox p { font: italic 400 1.05rem var(--f-serif); color: var(--paper); }
-.lb-close { position: absolute; top: 18px; right: max(var(--pad), 18px); font: 600 12px var(--f-head); letter-spacing: .16em; text-transform: uppercase; color: var(--paper); padding: 10px 14px; border: 1.5px solid var(--paper); border-radius: 2px; }
-.lb-close:hover { background: var(--coral); border-color: var(--coral); color: var(--ink); }
-@media (max-width: 960px) { .d-gallery { grid-template-columns: 1fr; } }
-
-/* keep each game's score HUD in frame when the 16:9 screenshot is cropped */
-#ghostly .media .shot { object-position: 6% 60%; }
-#astro .media .shot { object-position: 0% 50%; }
-
-.d-media video { opacity: 1; z-index: 1; }
-.d-media .shot { z-index: 0; }
-
-.nav a.mark { font: 700 17px/1 var(--f-head); letter-spacing: .08em; text-transform: none; }
-
-
-/* ═════════ CUSTOM SCROLL RAIL ═════════ */
-html { scrollbar-width: thin; scrollbar-color: var(--coral) var(--ink); }
-html.has-rail { scrollbar-width: none; }
-html.has-rail::-webkit-scrollbar { display: none; }
-.detail { scrollbar-width: thin; scrollbar-color: var(--coral) var(--paper-2); }
-.rail { position: fixed; right: 12px; top: 84px; bottom: 24px; width: 20px; z-index: 850; display: none; color: var(--paper); transition: color .4s, opacity .3s; }
-.has-rail .rail { display: block; }
-.rail[data-tone="light"] { color: var(--ink); }
-.locked .rail { opacity: 0; pointer-events: none; }
-.rail-track { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; translate: -50% 0; background: currentColor; opacity: .2; border-radius: 2px; }
-.rail-ticks { position: absolute; inset: 0; }
-.rail-tick { position: absolute; left: 50%; width: 20px; height: 20px; translate: -50% -50%; display: grid; place-items: center; cursor: pointer; }
-.rail-tick i { display: block; width: 10px; height: 2px; background: currentColor; opacity: .55; transition: width .3s var(--ease), opacity .3s; }
-.rail-tick:hover i { width: 18px; opacity: 1; }
-.rail-tick span { position: absolute; right: 28px; padding: 7px 9px; border-radius: 2px; background: var(--ink); color: var(--paper); font: 600 10px/1 var(--f-head); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; opacity: 0; translate: 6px 0; pointer-events: none; transition: opacity .25s, translate .45s var(--ease); }
-.rail[data-tone="dark"] .rail-tick span { background: var(--paper); color: var(--ink); }
-.rail:hover .rail-tick span, .rail.drag .rail-tick span { opacity: 1; translate: 0 0; }
-.rail-thumb { position: absolute; left: 0; top: 0; margin-left: 6px; width: 8px; background: var(--coral); border-radius: 4px; cursor: grab; touch-action: none; transition: width .3s var(--ease), margin-left .3s var(--ease); will-change: transform; }
-.rail:hover .rail-thumb, .rail.drag .rail-thumb { width: 12px; margin-left: 4px; }
-.rail.drag .rail-thumb { cursor: grabbing; }
-</style>
+<link rel="stylesheet" href="portfolio.css">
+<script defer src="portfolio.js"></script>
 </head>
 <body>
-
-<div class="cur" id="cur" aria-hidden="true"><div class="cur-dot"></div><div class="cur-ring"><span>VIEW</span></div></div>
-<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
-
-<div class="rail" id="rail" aria-hidden="true"><div class="rail-track"></div><div class="rail-ticks"></div><div class="rail-thumb"></div></div>
-
-<a class="sr-only" href="#work">Skip to work</a>
+<a class="sr-only" href="#work">Skip to games</a>
 
 <header class="nav at-top" id="nav" data-tone="dark">
   <a class="mark" href="#home" aria-label="Prakhar — back to top">PRAKHAR<i>.</i></a>
   <nav class="nav-main" aria-label="Primary">
     <a href="#home" data-s="home">Home</a>
-    <a href="#work" data-s="work">Work</a>
+    <a href="#work" data-s="work">Games</a>
+    <a href="#notebook" data-s="notebook">Notebook</a>
     <a href="#about" data-s="about">About</a>
     <a href="#contact" data-s="contact">Contact</a>
   </nav>
@@ -486,7 +28,7 @@ html.has-rail::-webkit-scrollbar { display: none; }
     <a href="https://github.com/Dullestdear" target="_blank" rel="noopener">GitHub</a>
     <a href="https://dullestdear.itch.io/" target="_blank" rel="noopener">Itch.io</a>
     <a href="https://www.linkedin.com/in/prakhar-bhatnagar-348a68284/" target="_blank" rel="noopener">LinkedIn</a>
-    <a class="resume" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a class="resume" href="prakhar_bhatnagar_resume.pdf" target="_blank" rel="noopener">Résumé</a>
   </div>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
 </header>
@@ -494,15 +36,16 @@ html.has-rail::-webkit-scrollbar { display: none; }
 <div class="menu" id="menu">
   <nav class="menu-links" aria-label="Mobile">
     <a href="#home"><span>01</span>Home</a>
-    <a href="#work"><span>02</span>Work</a>
-    <a href="#about"><span>03</span>About</a>
-    <a href="#contact"><span>04</span>Contact</a>
+    <a href="#work"><span>02</span>Games</a>
+    <a href="#notebook"><span>03</span>Notebook</a>
+    <a href="#about"><span>04</span>About</a>
+    <a href="#contact"><span>05</span>Contact</a>
   </nav>
   <div class="menu-soc">
     <a href="https://github.com/Dullestdear" target="_blank" rel="noopener">GitHub</a>
     <a href="https://dullestdear.itch.io/" target="_blank" rel="noopener">Itch.io</a>
     <a href="https://www.linkedin.com/in/prakhar-bhatnagar-348a68284/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
+    <a href="prakhar_bhatnagar_resume.pdf" target="_blank" rel="noopener">Résumé</a>
   </div>
 </div>
 
@@ -511,212 +54,177 @@ html.has-rail::-webkit-scrollbar { display: none; }
 <section class="hero dark" id="home" data-nav="dark" data-spy="home">
   <div class="hero-grid">
     <div class="hero-copy">
-      <p class="hero-name hero-fade" style="--d:0">Prakhar Bhatnagar</p>
-      <p class="hero-roles hero-fade" style="--d:80">Game Developer · Creative Thinker · World Builder</p>
-      <h1 aria-label="I turn imagination into interactive experiences.">
-        <span class="ln" aria-hidden="true"><span style="--i:0;--d:150ms">I turn</span></span>
-        <span class="ln" aria-hidden="true"><span style="--i:1;--d:150ms"><em>imagination</em> into</span></span>
-        <span class="ln" aria-hidden="true"><span style="--i:2;--d:150ms">interactive</span></span>
-        <span class="ln" aria-hidden="true"><span style="--i:3;--d:150ms">experiences.</span></span>
-      </h1>
-      <p class="hero-sub hero-fade" style="--d:700">I'm a game developer who enjoys creating worlds, experimenting with ideas and bringing imaginary experiences to life through code and creativity.</p>
-      <div class="hero-cta hero-fade" style="--d:820">
-        <a class="btn btn-coral" href="#work">Explore My Work
+      <p class="hero-name">Prakhar Bhatnagar</p>
+
+      <p class="hero-roles">Game designer &amp; artist</p>
+      <h1>What if the car<br>you’re dodging<br>is your <em>next ride?</em></h1>
+      <p class="hero-sub">I’m Prakhar. I design games and make their art, from a haunted highway in <a href="ghostly-rides.html">Ghostly Rides</a> to a very unproductive office in <a href="linkedout.html">LinkedOut</a>.</p>
+      <div class="hero-cta">
+        <a class="btn btn-coral" href="#work">Explore games
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
-        <a class="btn btn-line" href="#about">About Me</a>
+        <a class="btn btn-line" href="prakhar_bhatnagar_resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
       </div>
+
+      <a class="current" href="#experience">Junior Unity Developer · Abhiwan Technologies</a>
     </div>
 
-    <div class="hero-art hero-fade" style="--d:450">
-      <div class="poster" id="poster">
+    <div class="hero-art">
+      <a href="ghostly-rides.html" aria-label="Explore Ghostly Rides" class="poster" id="poster">
         <svg class="sticker" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="49" fill="#D5D96B"/>
           <g class="spin"><path id="ring" d="M50 50 m-35 0 a35 35 0 1 1 70 0 a35 35 0 1 1 -70 0" fill="none"/>
-            <text><textPath href="#ring" textLength="212" lengthAdjust="spacing">IDEAS BECOME EXPERIENCES · </textPath></text></g>
+            <text><textPath href="#ring" textLength="212" lengthAdjust="spacing">GAME DESIGN · GAME ART · </textPath></text></g>
           <circle cx="50" cy="50" r="9" fill="#F07855"/>
         </svg>
         <div class="poster-frame"><img src="images/ghostly-gameplay.jpg" alt="Ghostly Rides: a blue car driving a dark forest highway at night" decoding="async"></div>
-        <div class="print-b"><img src="images/racer-chicane.jpg" alt="Autonomous racing AI: cars on a technical circuit, seen from above" decoding="async"></div>
+        <div class="print-b"><img src="images/linkedout-gameplay.jpg" alt="LinkedOut office" decoding="async"></div>
         <p class="fig">
           <svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 40 C 22 42, 46 30, 57 7 M57 7 l-10 4 M57 7 l1 11"/></svg>
           <span>fig. 01 — the road at 2&nbsp;a.m.</span>
         </p>
-      </div>
+      </a>
     </div>
   </div>
-  <div class="scroll-cue hero-fade" style="--d:1000">Scroll</div>
-  <div class="hero-now hero-fade" style="--d:1100"><i></i>Now — Junior Unity Developer at Abhiwan Technologies</div>
-</section>
 
-<!-- ═════════ WORK ═════════ -->
-<section class="sec teal cut-a work-intro" id="work" data-nav="dark" data-spy="work">
-  <div class="wrap">
-    <h2 class="h-xl reveal">
-      <span class="ln"><span style="--i:0">Selected</span></span>
-      <span class="ln"><span style="--i:1"><em>work</em></span></span>
-    </h2>
-    <p class="rv">Three featured projects, then a few experiments. Hover for a preview, open one for the full story.</p>
-  </div>
 </section>
-
-<!-- 01 · Ghostly Rides -->
-<article class="sec p1 dark cut-b" id="ghostly" data-nav="dark" data-spy="work">
+<section class="work-intro dark" id="work" data-nav="dark" data-spy="work">
+  <div class="wrap"><h2 class="h-lg">Selected <em>games</em></h2>
+    <p>I designed these three games solo and made their art. AI wrote the code.</p></div>
+</section>
+<article class="sec p1 dark" id="ghostly-rides" data-nav="dark" data-spy="work">
   <div class="big-num" aria-hidden="true">01</div>
   <div class="wrap p1-grid">
-    <div class="media" data-open="ghostly" data-cursor="view" data-clip="6">
-      <img class="shot" src="images/ghostly-gameplay.jpg" alt="Ghostly Rides gameplay: a blue car on a dark forest highway with oncoming headlights" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true"><source src="videos/ghostly-rides.mp4" type="video/mp4"><source src="https://dullestdear.github.io/Portfolio/videos/ghostly-rides.mp4" type="video/mp4"></video>
-    </div>
+    <a href="ghostly-rides.html" class="media" data-ratio="2.2535211267605635" aria-label="View Ghostly Rides design breakdown">
+      <img class="shot" src="images/ghostly-gameplay.jpg" alt="Ghostly Rides gameplay" loading="lazy">
+      <video src="videos/ghostly-rides-preview.webm" muted playsinline preload="none" aria-hidden="true"></video>
+      <span class="media-tag">View breakdown →</span>
+    </a>
     <div class="p1-copy rv">
-      <span class="eyebrow badge">Featured project</span>
+      <span class="eyebrow badge">01 / Solo · 2 months</span>
       <h3>Ghostly Rides</h3>
-      <p class="genre">3D arcade survival driving</p>
-      <p>A mysterious arcade driving experience set on a dark forest highway where players dodge oncoming traffic and possess special vehicles with unique abilities.</p>
-      <ul class="stack" aria-label="Technology"><li>Unity</li><li>C#</li><li>Blender</li></ul>
-      <div class="links">
-        <button class="link" data-open="ghostly">Case study <span aria-hidden="true">→</span></button>
-        <a class="link" href="https://github.com/Dullestdear/Ghostly-Rides" target="_blank" rel="noopener">GitHub <span aria-hidden="true">↗</span></a>
-        <a class="link" href="https://dullestdear.itch.io/ghostly-rides" target="_blank" rel="noopener">Play on Itch.io <span aria-hidden="true">↗</span></a>
-      </div>
+      <p class="genre">Arcade survival driving</p>
+      <p>Watch for blinking headlights. Possess the right car and you can ram through traffic. Pick a time bomb and you’ll need another ride fast.</p>
+      <ul class="stack"><li>Possession</li><li>Risk & reward</li><li>3D art</li></ul>
+      <div class="links"><a class="link" href="ghostly-rides.html">Design breakdown →</a><a class="link" href="https://dullestdear.itch.io/ghostly-rides-web" target="_blank" rel="noopener">Play web demo ↗</a></div>
     </div>
+
   </div>
 </article>
-
-<!-- 02 · Astro Blitz -->
-<article class="sec p2 light cut-a" id="astro" data-nav="light" data-spy="work">
+<article class="sec p2 light cut-a" id="linkedout" data-nav="light" data-spy="work">
   <div class="big-num" aria-hidden="true">02</div>
   <div class="wrap p2-grid">
+
     <div class="p2-copy rv">
-      <span class="eyebrow">Retro arcade</span>
-      <h3>Astro Blitz</h3>
-      <p class="genre serif">2D space shooter</p>
-      <p>A retro-inspired side-scrolling space shooter featuring animated sprites, enemies, homing missiles, parallax backgrounds and score-based gameplay.</p>
-      <ul class="stack" aria-label="Technology"><li>Python</li><li>Pygame</li><li>LibreSprite</li></ul>
-      <div class="links"><button class="link" data-open="astro">Case study <span aria-hidden="true">→</span></button></div>
+      <span class="eyebrow ">02 / Solo · 5 days</span>
+      <h3>LinkedOut</h3>
+      <p class="genre">A two-minute office satire</p>
+      <p>Help Bob Sharma turn a neglected plant and a trip to the water cooler into a career-defining post before the workday ends.</p>
+      <ul class="stack"><li>Time pressure</li><li>Satire</li><li>Pixel art</li></ul>
+      <div class="links"><a class="link" href="linkedout.html">Design breakdown →</a><a class="link" href="https://dullestdear.itch.io/linkedout" target="_blank" rel="noopener">Play in browser ↗</a></div>
     </div>
-    <div class="p2-print">
-      <div class="media" data-open="astro" data-cursor="view" data-clip="6">
-      <img class="shot" src="images/astro-gameplay.jpg" alt="Astro Blitz gameplay: a small ship fighting enemies in space" loading="lazy" decoding="async">
-        <video muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true"><source src="videos/astro-blitz.mp4" type="video/mp4"><source src="https://dullestdear.github.io/Portfolio/videos/astro-blitz.mp4" type="video/mp4"></video>
-      </div>
-    </div>
+    <div class="p2-print"><a href="linkedout.html" class="media" data-ratio="1.7777777777777777" aria-label="View LinkedOut design breakdown">
+      <img class="shot" src="images/linkedout-gameplay.jpg" alt="LinkedOut gameplay" loading="lazy">
+      <video src="videos/linkedout-preview.webm" muted playsinline preload="none" aria-hidden="true"></video>
+      <span class="media-tag">View breakdown →</span>
+    </a></div>
   </div>
 </article>
-
-<!-- 03 · Autonomous 2D Racing AI -->
-<article class="sec p3 jade cut-b" id="racer" data-nav="dark" data-spy="work">
+<article class="sec p3 jade cut-b" id="astro-blitz" data-nav="dark" data-spy="work">
   <div class="big-num" aria-hidden="true">03</div>
   <div class="wrap p3-grid">
-    <div class="media" data-open="racer" data-cursor="view" data-clip="8">
-      <img class="shot" src="images/racer-chicane.jpg" alt="Autonomous racing AI: cars driving a technical circuit, seen from above" loading="lazy" decoding="async">
-      <video muted loop playsinline preload="metadata" tabindex="-1" aria-hidden="true"><source src="videos/ai-racer.mp4" type="video/mp4"><source src="https://dullestdear.github.io/Portfolio/videos/ai-racer.mp4" type="video/mp4"></video>
-    </div>
+    <a href="astro-blitz.html" class="media" data-ratio="1.7967741935483872" aria-label="View Astro Blitz design breakdown">
+      <img class="shot" src="images/astro-gameplay.jpg" alt="Astro Blitz gameplay" loading="lazy">
+      <video src="videos/astro-blitz-preview.webm" muted playsinline preload="none" aria-hidden="true"></video>
+      <span class="media-tag">View breakdown →</span>
+    </a>
     <div class="p3-copy rv">
-      <span class="eyebrow">Reinforcement learning</span>
-      <h3>Autonomous 2D Racing AI</h3>
-      <p class="genre">An agent that learns to drive from scratch</p>
-      <p>No scripted waypoints, no splines — a PPO agent learns vehicle dynamics, throttle control and high-speed cornering from sensor input and reward signals alone.</p>
-      <dl class="statline">
-        <div><dt>~500 ms</dt><dd>off the previous lap record</dd></div>
-        <div><dt>Both ways</dt><dd>oval and chicane, forward and reverse</dd></div>
-      </dl>
-      <ul class="stack" aria-label="Technology"><li>Unity 6</li><li>C#</li><li>ML-Agents</li><li>PPO</li><li>PyTorch</li></ul>
-      <div class="links"><button class="link" data-open="racer">Case study <span aria-hidden="true">→</span></button></div>
+      <span class="eyebrow badge">03 / Solo · 1 month</span>
+      <h3>Astro Blitz</h3>
+      <p class="genre">Side-scrolling arcade shooter</p>
+      <p>The longer you survive, the higher your score. Shake off pursuing jets and think twice before shooting an alien that sprays bullets in eight directions.</p>
+      <ul class="stack"><li>Enemy patterns</li><li>Pacing</li><li>Pixel art</li></ul>
+      <div class="links"><a class="link" href="astro-blitz.html">Design breakdown →</a></div>
     </div>
+
   </div>
 </article>
 
-<!-- experiments -->
-<section class="sec more teal cut-a" data-nav="dark" data-spy="work">
+<section class="sec light cut-a notebook" id="notebook" data-nav="light" data-spy="notebook">
   <div class="wrap">
-    <div class="more-head">
-      <h3 class="reveal"><span class="ln"><span style="--i:0">More <em>experiments</em></span></span></h3>
-      <p class="rv">Hover a row for a preview.</p>
+    <h2 class="h-lg">Design <em class="serif">notebook</em></h2>
+    <div class="leaves">
+      <a href="ghostly-rides.html#decision">
+        <img loading="lazy" src="images/ghostly-vehicles.jpg" alt="">
+        <span class="eyebrow">01 / Ghostly Rides</span>
+        <h3>Why did I add trucks? ↗</h3>
+      </a>
+      <a href="linkedout.html#decision">
+        <img loading="lazy" src="images/linkedout-notebook.jpg" alt="">
+        <span class="eyebrow">02 / LinkedOut</span>
+        <h3>What makes an office painting worth 512 connections? ↗</h3>
+      </a>
+      <a href="astro-blitz.html#decision">
+        <img loading="lazy" src="images/astro-enemies.jpg" alt="">
+        <span class="eyebrow">03 / Astro Blitz</span>
+        <h3>When should you hold your fire? ↗</h3>
+      </a>
     </div>
-    <ul class="index rv">
-      <li><button class="row" data-open="linkedout" data-peek="linkedout"><span class="n">04</span><span class="t">LinkedOut</span><span class="m">Unity 6 · C# · WebGL — GameDevTV Game Jam 2026, placed 593 of 833</span><span class="a" aria-hidden="true">↗</span></button></li>
-      <li><button class="row" data-open="fps" data-peek="fps"><span class="n">05</span><span class="t">Hand-Tracked Stealth FPS</span><span class="m">Unity · Python · MediaPipe · UDP — a stealth shooter controlled with your hands</span><span class="a" aria-hidden="true">↗</span></button></li>
-      <li><button class="row" data-open="snow" data-peek="snow"><span class="n">06</span><span class="t">Snow Surfer</span><span class="m">Unity · C# · 2D — a GameDev.tv course project</span><span class="a" aria-hidden="true">↗</span></button></li>
+  </div>
+</section>
+<section class="sec more teal cut-b" id="experiments" data-nav="dark" data-spy="notebook">
+  <div class="wrap">
+    <div class="more-head"><h2 class="h-lg">Experiments &amp; studies</h2></div>
+    <ul class="index">
+      <li><a class="row" href="ai-racer.html"><img loading="lazy" src="images/racer-chicane.jpg" alt=""><span class="t">Autonomous 2D Racing AI</span><span class="m">College capstone · I led the team and designed the racing agent’s decisions and rewards.</span><span class="a" aria-hidden="true">↗</span></a></li>
+      <li><a class="row" href="ar-stealth.html"><img loading="lazy" src="images/ar-gameplay.jpg" alt=""><span class="t">Hand-Tracked Stealth FPS</span><span class="m">Interaction prototype · A stealth game controlled by hand gestures through a webcam.</span><span class="a" aria-hidden="true">↗</span></a></li>
+      <li><a class="row" href="snow-surfer.html"><img loading="lazy" src="images/snow-gameplay.jpg" alt=""><span class="t">Snow Surfer</span><span class="m">GameDev.tv course project · A downhill snowboarding exercise in slope physics, timing and character selection.</span><span class="a" aria-hidden="true">↗</span></a></li>
     </ul>
   </div>
 </section>
-
-<!-- ═════════ ABOUT ═════════ -->
 <section class="sec about light cut-b" id="about" data-nav="light" data-spy="about">
-  <div class="big-num" aria-hidden="true">Hi</div>
+
   <div class="wrap about-grid">
     <div class="about-lead">
       <span class="eyebrow rv">About</span>
-      <h2 class="h-lg reveal">
-        <span class="ln"><span style="--i:0">The person behind</span></span>
-        <span class="ln"><span style="--i:1">the <em>projects</em></span></span>
-      </h2>
-      <p class="rv">I'm <strong>Prakhar</strong>, a game developer who loves the moment an idea stops living in a notebook and starts living on a screen. I build in <strong>Unity and C#</strong>, I've made both 2D and 3D games, and I care as much about how a game looks and feels as how it runs.</p>
-      <p class="rv">Mechanics, atmosphere and storytelling pull me in equally. I like systems that surprise players, worlds with a bit of mystery, and visual styles with some character — a lot of it borrowed from cars, road trips, travel, cinema and retro design.</p>
-      <p class="rv">I'm always trying new tools, new ideas and better ways of doing things. If it's interesting, I'll probably try building it.</p>
+
+      <h2 class="h-lg">Behind the <em>games</em></h2>
+      <p>I’m Prakhar Bhatnagar, a game designer and computer engineering student in India. Cars, road trips and cinema are a big part of how I picture a game. For Ghostly Rides, that picture is a pair of headlights on an empty road at two in the morning.</p>
+      <p>I work on the rules, the player’s choices and what they see on screen. I modelled vehicles in Blender and drew the sprites for Astro Blitz in LibreSprite. I know programming fundamentals and use AI to write the code for these projects.</p>
+      <a class="link" href="prakhar_bhatnagar_resume.pdf" target="_blank" rel="noopener">View résumé ↗</a>
     </div>
-    <aside class="about-side">
-      <ul class="notes rv" aria-label="Interests">
-        <li><span>Wheels</span>Automotive culture &amp; road trips</li>
-        <li><span>Wander</span>Travel &amp; exploration</li>
-        <li><span>Screen</span>Cinematic storytelling</li>
-        <li><span>Retro</span>Vintage styles &amp; creative experiments</li>
-      </ul>
+    <section class="about-side" id="experience">
+      <h2 class="h-lg">Experience</h2>
       <dl class="facts">
-        <div class="rv"><dt>Experience</dt><dd><b>Junior Unity Developer</b> — Abhiwan Technologies, Noida · since Sept 2026<br>Joined after a 3-month Unity Developer internship there</dd></div>
-        <div class="rv"><dt>Game jam</dt><dd>GameDevTV Game Jam 2026 — <b>LinkedOut</b>, placed 593 of 833</dd></div>
+        <div class="rv"><dt>Abhiwan Technologies</dt><dd><b>Junior Unity Developer</b> · Noida · since Sept 2026<br>Joined after a 3-month Unity Developer internship there</dd></div>
         <div class="rv"><dt>Education</dt><dd><b>B.Tech Computer Engineering</b> (AI specialization) — Institute of Advanced Research, Gandhinagar · 2023–2027</dd></div>
         <div class="rv"><dt>Certificates</dt><dd>Complete Guide to Game Design (HP Gaming Garage · edX) · Complete C# Unity 2D Game Development (GameDev.tv · Udemy) · <a href="https://drive.google.com/drive/folders/1NscLViXcOvy532O5r_WwToKjQgupCpG8?usp=sharing" target="_blank" rel="noopener">View all ↗</a></dd></div>
       </dl>
-    </aside>
-    <div class="pull rv">
-      <svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 8 C 20 4, 44 14, 56 36 M56 36 l-11 -2 M56 36 l-1 -12"/></svg>
-      <blockquote>Ideas become <b>experiences.</b></blockquote>
-    </div>
+
+    </section>
+    <section id="skills" class="skills">
+      <h2 class="eyebrow">Skills in practice</h2>
+      <div class="links">
+        <a class="link" href="ghostly-rides.html#decision">Vehicle abilities &amp; 3D art →</a>
+        <a class="link" href="linkedout.html#decision">Narrative systems →</a>
+        <a class="link" href="astro-blitz.html#decision">Enemy design &amp; pixel art →</a>
+        <a class="link" href="ai-racer.html#decision">Reward tuning →</a>
+      </div>
+    </section>
   </div>
 </section>
-
-<!-- ═════════ SKILLS ═════════ -->
-<section class="sec skills teal cut-a" id="skills" data-nav="dark" data-spy="about">
-  <div class="wrap">
-    <header>
-      <h2 class="h-lg reveal"><span class="ln"><span style="--i:0">The <em>toolbox</em></span></span></h2>
-      <p class="rv">No percentages — just what I reach for.</p>
-    </header>
-    <div class="sk-grid rv">
-      <div class="sk-col"><h3>Build</h3><ul>
-        <li>Unity <small>Ghostly Rides · LinkedOut · Racing AI</small></li>
-        <li>C# <small>every Unity project</small></li>
-        <li>Python <small>Astro Blitz · hand tracking</small></li>
-        <li>Pygame <small>Astro Blitz</small></li></ul></div>
-      <div class="sk-col"><h3>Craft</h3><ul>
-        <li>Game Design</li>
-        <li>2D &amp; 3D Game Development</li>
-        <li>Gameplay Programming</li>
-        <li>Level Design</li></ul></div>
-      <div class="sk-col"><h3>Ship</h3><ul>
-        <li>Git &amp; GitHub</li>
-        <li>Itch.io publishing</li>
-        <li>WebGL builds</li>
-        <li>Standalone packaging <small>PyInstaller</small></li></ul></div>
-    </div>
-    <p class="also rv"><b>Also used</b>Blender · LibreSprite · Unity ML-Agents · PyTorch · MediaPipe · UDP networking · NavMesh · Cinemachine · TensorBoard · ONNX</p>
-  </div>
-</section>
-
 <!-- ═════════ CONTACT ═════════ -->
-<section class="sec contact dark cut-b" id="contact" data-nav="dark" data-spy="contact">
+<section class="sec contact dark cut-a" id="contact" data-nav="dark" data-spy="contact">
   <div class="big-num" aria-hidden="true">Hello</div>
   <div class="wrap contact-grid">
     <span class="eyebrow rv" style="grid-column:1/-1;color:var(--lime)">Contact</span>
-    <h2 class="h-xl reveal">
-      <span class="ln"><span style="--i:0">Have an interesting idea?</span></span>
-      <span class="ln"><span style="--i:1"><em>Let's make something.</em></span></span>
-    </h2>
+
+    <h2 class="h-xl">Let’s talk <em>game design.</em></h2>
     <div class="mail rv">
-      <small>Say hello</small>
-      <a href="mailto:Prakharbhatnagar619@gmail.com" data-cursor="view">Prakharbhatnagar619@gmail.com</a>
+      <small>Game design opportunities</small>
+      <a href="mailto:Prakharbhatnagar619@gmail.com">Prakharbhatnagar619@gmail.com</a>
       <div class="c-links">
+        <button class="link" hidden data-copy>Copy email</button>
+        <a class="link" href="prakhar_bhatnagar_resume.pdf" target="_blank" rel="noopener">Résumé ↗</a>
         <a class="link" href="https://www.linkedin.com/in/prakhar-bhatnagar-348a68284/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="link" href="https://github.com/Dullestdear" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="link" href="https://dullestdear.itch.io/" target="_blank" rel="noopener">Itch.io ↗</a>
@@ -730,6 +238,7 @@ html.has-rail::-webkit-scrollbar { display: none; }
       <label>Message<textarea name="message" required></textarea></label>
       <button class="btn btn-coral" type="submit">Send message
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></button>
+      <p role="status"></p>
     </form>
   </div>
 </section>
@@ -738,465 +247,14 @@ html.has-rail::-webkit-scrollbar { display: none; }
 <footer>
   <div class="wrap">
     <span>© <span id="yr"></span> Prakhar Bhatnagar</span>
-    <em>Ideas become experiences.</em>
+    <a href="#home">Back to top ↑</a>
   </div>
 </footer>
 
-<!-- ═════════ PROJECT DETAIL VIEW ═════════ -->
-<div class="detail" id="detail" role="dialog" aria-modal="true" aria-labelledby="dTitle" hidden>
-  <div class="detail-bar">
-    <span class="mark">PRAKHAR<i>.</i></span>
-    <button class="detail-close" id="dClose"><span>Close</span><i></i></button>
-  </div>
-  <div class="detail-in" id="dBody"></div>
-</div>
-
-<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="Screenshot">
-  <button class="lb-close" id="lbClose">Close</button>
-  <img alt="">
-  <p></p>
-</div>
-
-<script>
-(() => {
-'use strict';
-
-const $  = (s, r = document) => r.querySelector(s);
-const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
-const root = document.documentElement;
-const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const fine = matchMedia('(hover: hover) and (pointer: fine)').matches;
-
-/* ───────── project data (facts taken from my own write-ups only) ───────── */
-const GH = 'https://github.com/Dullestdear';
-const PROJ = {
-  ghostly: {
-    num: '01', title: 'Ghostly Rides', genre: '3D arcade survival driving', art: 'ghostly', video: 'videos/ghostly-rides.mp4',
-    lead: 'A mysterious arcade driving experience set on a dark forest highway where players dodge oncoming traffic and possess special vehicles with unique abilities.',
-    meta: ['Unity', 'C#', 'Blender', 'PC (Windows)', 'Published on Itch.io'],
-    what: [
-      'Ghostly Rides is an arcade survival traffic-dodging game built in Unity and C#. The player controls a ghost that must possess oncoming cars to keep moving — switching vehicles before each one is destroyed.',
-      'It blends fast reaction gameplay with a possession mechanic, power-ups, and a complete UI flow from main menu to game-over screen.'
-    ],
-    features: [
-      'Possession-based vehicle swapping with cooldown timing',
-      'A mid-run swap transition that preserves momentum and state across vehicles',
-      'Lane-based traffic spawning with escalating difficulty',
-      'Power-up pickups (shield, slow-mo) built into the loop',
-      'Score and survival timer with a persistent high score',
-      '8 NPC vehicles and 6 player cars, with unique passive abilities on the player cars',
-      'Polished menu and game-over flow'
-    ],
-    tech: [
-      'Modular vehicle prefab system for clean possession swapping',
-      'Physics-safe spawning through lane occupancy checks and overlap prevention',
-      'Persistent data with PlayerPrefs',
-      'UI built with Unity UI Toolkit',
-      'Vehicles modelled and textured in Blender, then integrated into the engine'
-    ],
-    learned: [
-      'Designing scalable arcade systems with clean separation of concerns',
-      'Managing prefab hierarchies for dynamic vehicle swapping',
-      'Preventing runtime physics edge cases during possession transitions',
-      'Shipping a complete build to Itch.io, game-over flow included'
-    ],
-    links: [['GitHub', GH + '/Ghostly-Rides'], ['Play on Itch.io', 'https://dullestdear.itch.io/ghostly-rides']]
-  },
-  astro: {
-    num: '02', title: 'Astro Blitz', genre: '2D retro space shooter', art: 'astro', video: 'videos/astro-blitz.mp4',
-    lead: 'A retro-inspired side-scrolling space shooter featuring animated sprites, enemies, homing missiles, parallax backgrounds and score-based gameplay.',
-    meta: ['Python', 'Pygame', 'LibreSprite', 'PC (Windows)'],
-    what: [
-      'Astro Blitz is a fast-paced 2D side-scrolling space shooter built with Python and Pygame. Players battle waves of enemies, dodge projectiles, and chase high scores in a classic arcade-style experience.',
-      'The game focuses on tight controls, readable enemy bullet patterns, and satisfying score feedback.'
-    ],
-    features: [
-      'Infinite side-scrolling with weighted dynamic spawning that scales enemy density and speed with playtime',
-      '10+ enemy types, each with its own movement pattern and attack behaviour',
-      'Custom enemy bullet patterns per enemy type',
-      'Homing missiles and parallax backgrounds',
-      'Score and combo system that rewards aggressive play',
-      'Persistent high score saved with file I/O',
-      'Layered audio: per-action sound effects plus music'
-    ],
-    tech: [
-      'Object-oriented enemy system with modular behaviour, driven by custom state logic — no engine AI tools',
-      'Custom collision detection and hitbox logic',
-      'Game loop and state machine management',
-      'Custom sprite handling and sheet parsing',
-      'All pixel-art sprites and visual assets drawn in LibreSprite'
-    ],
-    learned: [
-      'Structuring larger Python game projects with OOP principles',
-      'Designing enemy AI behaviours and attack patterns',
-      'Optimising sprite rendering for a consistent frame rate',
-      'Balancing arcade difficulty curves to keep players engaged',
-      'Creating pixel art with LibreSprite'
-    ],
-    links: []
-  },
-  snow: {
-    num: '06', title: 'Snow Surfer', genre: '2D arcade snowboarding', art: 'snow', video: 'videos/snow-surfer.mp4',
-    lead: 'A 2D downhill snowboarding game built from the GameDev.tv Unity course — obstacles, movement mechanics and speed boosts.',
-    meta: ['Unity', 'C#', '2D', 'GameDev.tv course project', 'PC (Windows)'],
-    what: [
-      'Snow Surfer is a fast-paced downhill snowboarding prototype created as part of the GameDev.tv Complete C# Unity Developer course. Players speed down icy mountain slopes performing tricks, collecting power-ups and chasing high scores while avoiding obstacles.'
-    ],
-    features: [
-      'Smooth hill-based movement with slope physics',
-      'Multiple playable characters with a character selection screen',
-      'Crash detection with particle effects',
-      'Speed boost and scoring system',
-      'Arcade-style high score tracking'
-    ],
-    tech: [
-      'Built with Unity and C#',
-      'Sprite Shape for smooth, organic terrain',
-      'Camera control via Cinemachine',
-      'Particle effects using Unity\u2019s Particle System',
-      'Data management with Scriptable Objects'
-    ],
-    learned: [
-      'Unity Particle System for environmental and crash effects',
-      'Building a character selection flow with UI persistence',
-      'Smooth slope physics with a player controller',
-      'Terrain creation with Sprite Shape',
-      'Cinemachine for dynamic, responsive camera behaviour',
-      'Scriptable Objects for clean data management'
-    ],
-    links: []
-  },
-  linkedout: {
-    num: '04', title: 'LinkedOut', genre: 'Satirical time-management game', art: 'linkedout', video: 'videos/linkedout.mp4',
-    lead: 'A fast-paced, highly satirical time-management and narrative game that pokes fun at modern corporate hustle culture.',
-    meta: ['Unity 6', 'C#', 'WebGL', 'GameDevTV Game Jam 2026', 'Web browser (HTML5)'],
-    impact: 'Placed 593 out of 833 entries in the GameDevTV 2026 Game Jam.',
-    what: [
-      'You play Bob Sharma, an \u201CAspiring Thought Leader\u201D in a 16-bit office with a strict two-minute daily timer. The core loop is interacting with mundane office objects — a water cooler, a mirror, a neglected plant — to farm \u201Cinsights\u201D and match them with a randomly generated Daily Trend hashtag.',
-      'Craft unhinged corporate posts before time runs out to maximise your meaningless digital Connections.'
-    ],
-    features: [
-      'Two-minute daily timer in a 16-bit office',
-      'Office objects to interact with, each yielding insights',
-      'A randomly generated Daily Trend hashtag to match',
-      'Satirical posts generated from your collected tags',
-      'A notebook UI that freezes the game while you check your inventory'
-    ],
-    tech: [
-      'Unity 6 and C#',
-      'Dynamic post generation: a C# Dictionary builds highly specific satirical post templates from the exact combination of collected tags and the daily trend',
-      'Persistent scene management: Singleton pattern with DontDestroyOnLoad for the GameManager and AudioManager, plus a custom \u201CBaton Pass\u201D architecture that hands fresh Canvas UI references to the surviving GameManager across scene reloads without Null Reference Exceptions',
-      'Custom time system: a digital timer and a rotating analog clock hand driven by Time.deltaTime, with a notebook UI that manipulates Time.timeScale to freeze the game',
-      'Ambient office audio that persists between the gameplay loop and the LinkedOut analytics feed without restarting'
-    ],
-    learned: [
-      'Advanced UI re-linking: safely destroying and rebuilding UI across scene transitions while keeping backend logic alive',
-      'Data sanitization: stripping # symbols with .Replace() so dictionary keys match reliably',
-      'WebGL deployment in Unity 6 Build Profiles, including Gzip texture compression and decompression fallbacks to prevent black-screen errors on hosting platforms',
-      'Scoping, building, debugging and shipping a polished core loop to a deadline'
-    ],
-    links: [['Itch.io profile', 'https://dullestdear.itch.io/']]
-  },
-  racer: {
-    num: '03', title: 'Autonomous 2D Racing AI', genre: 'Reinforcement-learning racing agent', art: 'racer', video: 'videos/ai-racer.mp4',
-    lead: 'An AI agent that learns vehicle dynamics, throttle control and high-speed cornering from scratch — no scripted waypoints, splines or pathfinding, only sensory input and reward signals.',
-    meta: ['Unity 6', 'C#', 'ML-Agents', 'PPO', 'PyTorch', 'ONNX', 'TensorBoard'],
-    impact: 'Through architectural upgrades and reward tuning, the final model (Reaper) shaved ~500 ms off the previous lap record across complex multi-track topologies, and drives reliably zero-shot across a high-speed oval and tight technical chicanes, in both forward and reverse directions.',
-    what: [
-      'An autonomous racing simulation engineered in Unity using Deep Reinforcement Learning (Proximal Policy Optimization). The agent has to work out vehicle dynamics, throttle moderation and cornering by trial and error.'
-    ],
-    features: [
-      'Action space: a 2-dimensional continuous vector for steering torque [-1, 1] and acceleration / braking [-1, 1]',
-      'Multiple closed-loop circuits, from sweeping high-momentum ovals to tight, low-speed chicanes that demand deliberate braking',
-      'Real-time checkpoint tracking and lap timing with sector splits',
-      'Automated forward / reverse spawn randomization to prevent over-fitting to a track'
-    ],
-    tech: [
-      'Unity 6, Unity ML-Agents Toolkit, C#, PyTorch, ONNX Runtime',
-      'PPO with Generalized Advantage Estimation',
-      'Sensors: 5-directional RayPerceptionSensor2D (33 observation inputs) for barrier and wall detection',
-      'Vector observations: local-space velocity, lateral slip, yaw rate, normalized checkpoint distance and signed target angle',
-      'Reward: dense potential-based forward progress, corner-aware speed bonuses, step penalties and terminal collision penalties',
-      'Telemetry through Unity\u2019s StatsRecorder and TensorBoard to isolate bottlenecks like checkpoint false-terminations and learning plateaus'
-    ],
-    challenges: [
-      'Multi-track plateau — training on an oval and a technical track together, the agent hit a local optimum around 1.5M steps: fast on the oval, accepting wall penalties on chicanes. Fix: expand the sensor from 4 to 5 rays (33 features) for more lateral resolution, and add a corner-scaled speed bonus that penalizes high throttle at large steering angles, so the policy learns threshold braking.',
-      'Velocity leaks and physics jitter — additive physics (AddForce / AddTorque) let lateral momentum bleed between frames, causing sliding and non-deterministic runs. Fix: an explicit velocity-overwrite model in FixedUpdate that computes forward velocity and isolates lateral friction.',
-      'Checkpoint ambiguity — symmetrical or overlapping triggers caused false episode terminations at steep drift angles. Fix: a direction-aware checkpoint manager using the dot product between the vehicle\u2019s heading and the checkpoint normal, with a direction-agnostic CheckpointsPassed counter.'
-    ],
-    learned: [
-      'Dense, potential-based rewards accelerate convergence — sparse lap-only rewards make exploration slow',
-      'Keep the simulation minimal and deterministic: decoupling visuals from physics protects training throughput',
-      'Domain metrics beat raw reward curves — CheckpointsReached and crash heatmaps showed real convergence'
-    ],
-    links: []
-  },
-  fps: {
-    num: '05', title: 'Hand-Tracked Stealth FPS', genre: 'Gesture-controlled stealth shooter', art: 'fps', video: 'videos/ar-stealth.mp4',
-    lead: 'A fully functional AR-controlled stealth game built from scratch. No keyboard, no mouse — just real-time hand gestures tracked through a webcam.',
-    meta: ['Unity', 'Python', 'MediaPipe', 'UDP', 'NavMesh', 'PC (Windows)'],
-    what: [
-      'Webcam hand tracking drives every in-game action: pinch to shoot, open palm to reload, peace sign to swap weapons. Enemy drones hunt the player, and they react to what they hear and see.'
-    ],
-    features: [
-      'Three gesture commands — pinch (shoot), open palm (reload), peace sign (swap weapon)',
-      'Autonomous enemy drones that actively hunt the player',
-      'Auditory trigger spheres: enemies hear gunshots and investigate the source',
-      'Dynamic line-of-sight raycasting to trigger combat states'
-    ],
-    tech: [
-      'Python and Google MediaPipe for 21-point 3D hand landmark tracking',
-      'Gestures classified from landmark geometry — no third-party gesture SDK',
-      'Custom UDP socket bridge between Python and C# for near-zero-latency gesture data',
-      'Unity NavMesh for enemy pathfinding around obstacles',
-      'The Python vision pipeline packaged into a standalone executable with PyInstaller for one-click setup'
-    ],
-    learned: [
-      'Bridging two completely different languages and runtimes in real time',
-      'Working with computer-vision models',
-      'Designing autonomous, state-machine enemy behaviour'
-    ],
-    links: [['GitHub', GH + '/AR-Stealth-FPS']]
-  }
-};
-
-const SHOTS = {
-  ghostly: [['ghostly-gameplay', 'Dodging oncoming traffic'], ['ghostly-vehicles', 'Vehicle variety'], ['ghostly-powerups', 'Power-ups on the road'], ['ghostly-menu', 'Main menu']],
-  astro: [['astro-gameplay', 'Gameplay'], ['astro-enemies', 'Enemy wave'], ['astro-menu', 'Title screen'], ['astro-death', 'Mission failed']],
-  racer: [['racer-chicane', 'Technical chicane circuit'], ['racer-oval', 'High-speed oval'], ['racer-sensors', 'Ray sensors in the Unity editor'], ['racer-tensorboard', 'TensorBoard training metrics']],
-  linkedout: [['linkedout-gameplay', 'The 16-bit office'], ['linkedout-notebook', 'Notebook inventory'], ['linkedout-results', 'Writing the post'], ['linkedout-post', 'End-of-day connections']],
-  fps: [['ar-gameplay', 'In-game view with the webcam feed'], ['ar-hands', 'Hand landmark tracking'], ['ar-enemy', 'Enemy setup in the Unity editor'], ['ar-path', 'NavMesh in the Unity editor']],
-  snow: [['snow-gameplay', 'Gameplay'], ['snow-character', 'Character select'], ['snow-jump', 'Mid-jump'], ['snow-win', 'Score screen']]
-};
-Object.entries(SHOTS).forEach(([k, v]) => { PROJ[k].shots = v; PROJ[k].poster = v[0][0]; });
-const shotSrc = n => `images/${n}.jpg`;
-const LIVE = 'https://dullestdear.github.io/Portfolio/';   // if the local folders aren't next to this file, use the live site's copies
-const vsrc = f => `<source src="videos/${f}" type="video/mp4"><source src="${LIVE}videos/${f}" type="video/mp4">`;
-
-/* ───────── small bits ───────── */
-$('#yr').textContent = new Date().getFullYear();
-(document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => document.body.classList.add('hero-ready')));
-setTimeout(() => document.body.classList.add('hero-ready'), 1600);   // never leave the hero hidden
-
-/* ───────── cursor ───────── */
-(() => {
-  const cur = $('#cur'); if (!cur || !fine) return;
-  document.body.classList.add('has-cur');
-  const dot = $('.cur-dot', cur), ring = $('.cur-ring', cur);
-  let mx = -100, my = -100, rx = -100, ry = -100;
-  document.addEventListener('pointermove', e => { mx = e.clientX; my = e.clientY; dot.style.transform = `translate(${mx}px,${my}px)`; });
-  (function tick() { rx += (mx - rx) * .18; ry += (my - ry) * .18; ring.style.transform = `translate(${rx}px,${ry}px)`; requestAnimationFrame(tick); })();
-  document.addEventListener('pointerover', e => {
-    const t = e.target;
-    cur.classList.toggle('is-view', !!t.closest('[data-cursor="view"]'));
-    cur.classList.toggle('is-link', !!t.closest('a, button, input, textarea') && !t.closest('[data-cursor="view"]'));
-    cur.classList.toggle('on-light', !!t.closest('.light, .detail'));
-  });
-})();
-
-/* ───────── nav: tone, active link, mobile menu ───────── */
-(() => {
-  const nav = $('#nav'), secs = $$('[data-nav]'), links = $$('.nav-main a');
-  let ticking = false;
-  const update = () => {
-    ticking = false;
-    let cur = secs[0];
-    for (const s of secs) if (s.getBoundingClientRect().top <= 52) cur = s;
-    nav.dataset.tone = cur.dataset.nav;
-    nav.classList.toggle('at-top', window.scrollY < 40);
-    links.forEach(a => a.classList.toggle('on', a.dataset.s === cur.dataset.spy));
-  };
-  window.addEventListener('scroll', () => { if (!ticking) { ticking = true; requestAnimationFrame(update); } }, { passive: true });
-  window.addEventListener('resize', update); update();
-
-  const btn = $('#menuBtn'), menu = $('#menu');
-  const setMenu = open => { menu.classList.toggle('open', open); btn.setAttribute('aria-expanded', open); btn.textContent = open ? 'Close' : 'Menu'; document.body.classList.toggle('locked', open); nav.dataset.tone = open ? 'dark' : nav.dataset.tone; };
-  btn.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
-  $$('a', menu).forEach(a => a.addEventListener('click', () => setMenu(false)));
-})();
-
-/* ───────── scroll reveals ───────── */
-(() => {
-  const io = new IntersectionObserver(es => {
-    es.filter(e => e.isIntersecting).sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top || a.boundingClientRect.left - b.boundingClientRect.left)
-      .forEach((e, i) => { const el = e.target; io.unobserve(el); el.style.setProperty('--rd', Math.min(i, 5) * 80 + 'ms'); el.classList.add('in'); });
-  }, { threshold: .15, rootMargin: '0px 0px -8% 0px' });
-  $$('.reveal, .rv').forEach(el => io.observe(el));
-})();
-
-/* ───────── hero poster: gentle pointer tilt ───────── */
-(() => {
-  const hero = $('.hero'), poster = $('#poster'); if (!hero || !poster || !fine || reduce) return;
-  hero.addEventListener('pointermove', e => { const x = e.clientX / innerWidth - .5; poster.style.rotate = (-3 + x * 3.2).toFixed(2) + 'deg'; });
-  hero.addEventListener('pointerleave', () => { poster.style.rotate = ''; });
-})();
-
-/* ───────── media: still frame -> looping clip on hover ───────── */
-function wireMedia(box, opts = {}) {
-  const v = $('video', box); if (!v) return;
-  const clip = +box.dataset.clip || 6;
-  v.addEventListener('playing', () => box.classList.add('playing'));
-  v.addEventListener('timeupdate', () => { if (!opts.full && v.currentTime > clip) v.currentTime = 0; });   // loop a short fragment
-  const play = () => { const p = v.play(); if (p) p.catch(() => {}); };
-  const stop = () => { v.pause(); box.classList.remove('playing'); };
-  if (opts.auto) { play(); return; }
-  box.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') { v.currentTime = 0; play(); } });
-  box.addEventListener('pointerleave', stop);
-}
-$$('.media').forEach(m => wireMedia(m));
-
-/* ───────── experiments list: floating preview ───────── */
-(() => {
-  const peek = $('#peek'); if (!peek || !fine) return;
-  const pimg = $('img', peek);
-  const showPeek = name => { const u = shotSrc(name); if (pimg.dataset.name === name) return; pimg.dataset.name = name; pimg.removeAttribute('data-fb'); pimg.style.display = ''; pimg.src = u; };
-  let tx = 0, ty = 0, x = 0, y = 0, live = false;
-  const loop = () => {
-    x += (tx - x) * .16; y += (ty - y) * .16;
-    peek.style.transform = `translate(${x.toFixed(1)}px,${y.toFixed(1)}px)`;
-    if (live || Math.abs(tx - x) > .5) requestAnimationFrame(loop);
-  };
-  document.addEventListener('pointermove', e => { tx = e.clientX + 30; ty = e.clientY - 110; });
-  $$('.row').forEach(r => {
-    r.addEventListener('pointerenter', () => { showPeek(PROJ[r.dataset.open].poster); peek.classList.add('on'); if (!live) { live = true; x = tx; y = ty; requestAnimationFrame(loop); } });
-    r.addEventListener('pointerleave', () => { peek.classList.remove('on'); live = false; });
-  });
-})();
-
-/* ───────── project detail view ───────── */
-(() => {
-  const d = $('#detail'), body = $('#dBody'), closeBtn = $('#dClose');
-  let last = null, hideT;
-  const li = a => a.map(t => `<li>${t}</li>`).join('');
-  const build = p => `
-    <p class="eyebrow d-eyebrow">Project ${p.num}</p>
-    <h2 class="d-title" id="dTitle">${p.title}</h2>
-    <p class="d-genre">${p.genre}</p>
-    <p class="d-lead">${p.lead}</p>
-    <ul class="d-meta">${p.meta.map(m => `<li>${m}</li>`).join('')}</ul>
-    <div class="media d-media" data-clip="999"><img class="shot" src="${shotSrc(p.poster)}" alt="${p.title} gameplay"><video muted loop playsinline controls autoplay preload="metadata" aria-label="${p.title} gameplay video">${vsrc(p.video.replace('videos/', ''))}</video></div>
-    ${p.impact ? `<div class="d-impact"><b>Result</b><p>${p.impact}</p></div>` : ''}
-    <div class="d-cols">
-      <section class="d-sec wide"><h3>What it is</h3>${p.what.map(t => `<p>${t}</p>`).join('')}</section>
-      <section class="d-sec wide"><h3>Screens</h3><div class="d-gallery">${p.shots.map(([n, cap]) => `<button class="d-shot" data-cursor="view" data-shot="${n}" data-cap="${cap}"><span class="frame"><img src="${shotSrc(n)}" alt="${p.title}: ${cap}" loading="lazy" decoding="async"></span><span class="cap">${cap}</span></button>`).join('')}</div></section>
-      <section class="d-sec"><h3>What you do</h3><ul>${li(p.features)}</ul></section>
-      <section class="d-sec"><h3>Under the hood</h3><ul>${li(p.tech)}</ul></section>
-      ${p.challenges ? `<section class="d-sec wide"><h3>Problems I had to solve</h3><ul>${li(p.challenges)}</ul></section>` : ''}
-      <section class="d-sec wide"><h3>What I took from it</h3><ul>${li(p.learned)}</ul></section>
-    </div>
-    ${p.links.length ? `<div class="d-links">${p.links.map(([t, u]) => `<a class="link" href="${u}" target="_blank" rel="noopener">${t} <span aria-hidden="true">↗</span></a>`).join('')}</div>` : ''}`;
-
-  function open(id, ev) {
-    const p = PROJ[id]; if (!p) return;
-    last = document.activeElement;
-    const r = ev && ev.clientX != null && ev.detail !== 0 ? { x: ev.clientX, y: ev.clientY } : (() => { const b = (ev && ev.currentTarget || document.body).getBoundingClientRect(); return { x: b.left + b.width / 2, y: b.top + b.height / 2 }; })();
-    d.style.setProperty('--cx', r.x + 'px'); d.style.setProperty('--cy', r.y + 'px');
-    body.innerHTML = build(p);
-    wireMedia($('.d-media', body), { full: true, auto: true });
-    clearTimeout(hideT);
-    d.hidden = false; d.scrollTop = 0;
-    document.body.classList.add('locked');
-    requestAnimationFrame(() => requestAnimationFrame(() => { d.classList.add('open'); closeBtn.focus({ preventScroll: true }); }));
-  }
-  function close() {
-    d.classList.remove('open');
-    document.body.classList.remove('locked');
-    const v = $('video', d); if (v) v.pause();
-    hideT = setTimeout(() => { d.hidden = true; }, reduce ? 50 : 880);
-    if (last && last.focus) last.focus({ preventScroll: true });
-  }
-  document.addEventListener('click', e => { const t = e.target.closest('[data-open]'); if (t && !t.closest('#detail')) { e.preventDefault(); open(t.dataset.open, e); } });
-  closeBtn.addEventListener('click', close);
-  /* lightbox for screenshots */
-  const lb = $('#lightbox'), lbImg = $('img', lb), lbCap = $('p', lb);
-  const lbClose = () => { lb.hidden = true; if (lbOpener) lbOpener.focus({ preventScroll: true }); };
-  let lbOpener = null;
-  document.addEventListener('click', e => {
-    const s = e.target.closest('.d-shot');
-    if (s) { lbOpener = s; lbImg.src = shotSrc(s.dataset.shot); lbImg.alt = s.dataset.cap; lbCap.textContent = s.dataset.cap; lb.hidden = false; $('#lbClose').focus({ preventScroll: true }); }
-    else if (e.target === lb || e.target.id === 'lbClose') lbClose();
-  });
-  document.addEventListener('keydown', e => {
-    if (e.key === 'Escape' && !lb.hidden) { lbClose(); e.stopPropagation(); return; }
-    if (e.key === 'Escape' && !d.hidden) close();
-    if (e.key === 'Tab' && !d.hidden) {          // keep focus inside the dialog
-      const f = $$('a[href], button, video[controls]', d).filter(x => x.offsetParent !== null);
-      if (!f.length) return;
-      const first = f[0], lastEl = f[f.length - 1];
-      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); lastEl.focus(); }
-      else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
-    }
-  });
-})();
-
-/* ───────── custom scroll rail: drag, click, section markers ───────── */
-(() => {
-  const rail = $('#rail'); if (!rail) return;
-  const thumb = $('.rail-thumb', rail), ticks = $('.rail-ticks', rail), nav = $('#nav');
-  const stops = [['home', 'Home'], ['work', 'Work'], ['about', 'About'], ['contact', 'Contact']];
-  const wide = matchMedia('(min-width: 761px)');
-  let railH = 0, thumbH = 44, maxScroll = 1, on = false, queued = false, drag = null;
-
-  const paint = () => {
-    queued = false;
-    const f = Math.min(1, Math.max(0, window.scrollY / maxScroll));
-    thumb.style.transform = `translateY(${(f * (railH - thumbH)).toFixed(1)}px)`;
-    rail.dataset.tone = nav ? nav.dataset.tone : 'dark';
-  };
-  const measure = () => {
-    if (!on) return;
-    railH = rail.clientHeight;
-    const vh = window.innerHeight, docH = document.documentElement.scrollHeight;
-    maxScroll = Math.max(1, docH - vh);
-    thumbH = Math.max(44, Math.min(railH, railH * vh / docH));
-    thumb.style.height = thumbH + 'px';
-    ticks.innerHTML = '';
-    stops.forEach(([id, label]) => {
-      const el = document.getElementById(id); if (!el) return;
-      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - (id === 'home' ? 0 : 20));
-      const t = document.createElement('div');
-      t.className = 'rail-tick'; t.dataset.s = id;
-      t.style.top = (Math.min(1, top / maxScroll) * (railH - thumbH) + thumbH / 2).toFixed(1) + 'px';
-      t.innerHTML = `<i></i><span>${label}</span>`;
-      ticks.appendChild(t);
-    });
-    paint();
-  };
-  const request = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
-  const apply = () => { on = fine && wide.matches; document.documentElement.classList.toggle('has-rail', on); measure(); };
-
-  window.addEventListener('scroll', request, { passive: true });
-  window.addEventListener('resize', () => requestAnimationFrame(measure));
-  window.addEventListener('load', measure);
-  if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(measure)).observe(document.body);   // lazy images change the page height
-  wide.addEventListener('change', apply);
-
-  thumb.addEventListener('pointerdown', e => {
-    drag = { y: e.clientY, top: window.scrollY };
-    rail.classList.add('drag'); document.documentElement.style.scrollBehavior = 'auto';
-    thumb.setPointerCapture(e.pointerId); e.preventDefault();
-  });
-  thumb.addEventListener('pointermove', e => {
-    if (!drag) return;
-    const travel = Math.max(1, railH - thumbH);
-    window.scrollTo(0, drag.top + (e.clientY - drag.y) * (maxScroll / travel));
-  });
-  const end = () => { if (!drag) return; drag = null; rail.classList.remove('drag'); document.documentElement.style.scrollBehavior = ''; };
-  thumb.addEventListener('pointerup', end); thumb.addEventListener('pointercancel', end);
-
-  rail.addEventListener('pointerdown', e => {
-    if (e.target.closest('.rail-thumb')) return;
-    const tick = e.target.closest('.rail-tick');
-    if (tick) { const el = document.getElementById(tick.dataset.s); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return; }
-    const r = rail.getBoundingClientRect();
-    const f = (e.clientY - r.top - thumbH / 2) / Math.max(1, railH - thumbH);
-    window.scrollTo({ top: Math.min(1, Math.max(0, f)) * maxScroll, behavior: reduce ? 'auto' : 'smooth' });
-  });
-  apply();
-})();
-
-})();
-
-</script>
+<dialog class="player" aria-labelledby="playerTitle">
+  <header><span id="playerTitle"></span><button type="button" aria-label="Close video" autofocus>×</button></header>
+  <video playsinline controls muted></video>
+  <footer><a class="link">Design breakdown →</a></footer>
+</dialog>
 </body>
 </html>
