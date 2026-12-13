@@ -16,6 +16,7 @@
   document.addEventListener('error', function (e) {
     var t = e.target; if (!t || t.tagName !== 'IMG') return;
     var s = t.getAttribute('src') || '', st = +(t.getAttribute('data-fb') || 0);
+    if (!s) return;   // an image with no source yet is not a failure
     if (st === 0 && /^images\/.+\.jpg$/.test(s)) { t.setAttribute('data-fb', '1'); t.src = s.replace('images/', 'screenshots/').replace(/\.jpg$/, '.png'); }
     else if (st <= 1 && /^screenshots\//.test(s)) { t.setAttribute('data-fb', '2'); t.src = LIVE + s; }
     else { t.style.display = 'none'; }
@@ -116,7 +117,6 @@ body::after {
 .nav-soc .resume:hover { background: var(--coral); border-color: var(--coral); color: var(--ink); }
 .nav-soc .resume::after { display: none; }
 .menu-btn { display: none; }
-.is-placeholder { text-decoration: underline dashed; text-underline-offset: 4px; cursor: help; }
 
 .menu {
   position: fixed; inset: 0; z-index: 790; background: var(--ink); color: var(--paper);
@@ -442,12 +442,35 @@ footer em { font: italic 400 15px var(--f-serif); text-transform: none; letter-s
 
 .nav a.mark { font: 700 17px/1 var(--f-head); letter-spacing: .08em; text-transform: none; }
 
+
+/* ═════════ CUSTOM SCROLL RAIL ═════════ */
+html { scrollbar-width: thin; scrollbar-color: var(--coral) var(--ink); }
+html.has-rail { scrollbar-width: none; }
+html.has-rail::-webkit-scrollbar { display: none; }
+.detail { scrollbar-width: thin; scrollbar-color: var(--coral) var(--paper-2); }
+.rail { position: fixed; right: 12px; top: 84px; bottom: 24px; width: 20px; z-index: 850; display: none; color: var(--paper); transition: color .4s, opacity .3s; }
+.has-rail .rail { display: block; }
+.rail[data-tone="light"] { color: var(--ink); }
+.locked .rail { opacity: 0; pointer-events: none; }
+.rail-track { position: absolute; left: 50%; top: 0; bottom: 0; width: 2px; translate: -50% 0; background: currentColor; opacity: .2; border-radius: 2px; }
+.rail-ticks { position: absolute; inset: 0; }
+.rail-tick { position: absolute; left: 50%; width: 20px; height: 20px; translate: -50% -50%; display: grid; place-items: center; cursor: pointer; }
+.rail-tick i { display: block; width: 10px; height: 2px; background: currentColor; opacity: .55; transition: width .3s var(--ease), opacity .3s; }
+.rail-tick:hover i { width: 18px; opacity: 1; }
+.rail-tick span { position: absolute; right: 28px; padding: 7px 9px; border-radius: 2px; background: var(--ink); color: var(--paper); font: 600 10px/1 var(--f-head); letter-spacing: .16em; text-transform: uppercase; white-space: nowrap; opacity: 0; translate: 6px 0; pointer-events: none; transition: opacity .25s, translate .45s var(--ease); }
+.rail[data-tone="dark"] .rail-tick span { background: var(--paper); color: var(--ink); }
+.rail:hover .rail-tick span, .rail.drag .rail-tick span { opacity: 1; translate: 0 0; }
+.rail-thumb { position: absolute; left: 0; top: 0; margin-left: 6px; width: 8px; background: var(--coral); border-radius: 4px; cursor: grab; touch-action: none; transition: width .3s var(--ease), margin-left .3s var(--ease); will-change: transform; }
+.rail:hover .rail-thumb, .rail.drag .rail-thumb { width: 12px; margin-left: 4px; }
+.rail.drag .rail-thumb { cursor: grabbing; }
 </style>
 </head>
 <body>
 
 <div class="cur" id="cur" aria-hidden="true"><div class="cur-dot"></div><div class="cur-ring"><span>VIEW</span></div></div>
-<div class="peek" id="peek" aria-hidden="true"><img alt="" src=""></div>
+<div class="peek" id="peek" aria-hidden="true"><img alt=""></div>
+
+<div class="rail" id="rail" aria-hidden="true"><div class="rail-track"></div><div class="rail-ticks"></div><div class="rail-thumb"></div></div>
 
 <a class="sr-only" href="#work">Skip to work</a>
 
@@ -463,7 +486,6 @@ footer em { font: italic 400 15px var(--f-serif); text-transform: none; letter-s
     <a href="https://github.com/Dullestdear" target="_blank" rel="noopener">GitHub</a>
     <a href="https://dullestdear.itch.io/" target="_blank" rel="noopener">Itch.io</a>
     <a href="https://www.linkedin.com/in/prakhar-bhatnagar-348a68284/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="#" data-link="instagram">Instagram</a>
     <a class="resume" href="resume.pdf" target="_blank" rel="noopener">Resume</a>
   </div>
   <button class="menu-btn" id="menuBtn" aria-expanded="false" aria-controls="menu">Menu</button>
@@ -480,7 +502,6 @@ footer em { font: italic 400 15px var(--f-serif); text-transform: none; letter-s
     <a href="https://github.com/Dullestdear" target="_blank" rel="noopener">GitHub</a>
     <a href="https://dullestdear.itch.io/" target="_blank" rel="noopener">Itch.io</a>
     <a href="https://www.linkedin.com/in/prakhar-bhatnagar-348a68284/" target="_blank" rel="noopener">LinkedIn</a>
-    <a href="#" data-link="instagram">Instagram</a>
     <a href="resume.pdf" target="_blank" rel="noopener">Resume</a>
   </div>
 </div>
@@ -699,7 +720,6 @@ footer em { font: italic 400 15px var(--f-serif); text-transform: none; letter-s
         <a class="link" href="https://www.linkedin.com/in/prakhar-bhatnagar-348a68284/" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a class="link" href="https://github.com/Dullestdear" target="_blank" rel="noopener">GitHub ↗</a>
         <a class="link" href="https://dullestdear.itch.io/" target="_blank" rel="noopener">Itch.io ↗</a>
-        <a class="link" href="#" data-link="instagram">Instagram ↗</a>
       </div>
     </div>
     <form class="form rv" action="https://formspree.io/f/mvzbnagp" method="POST">
@@ -740,11 +760,6 @@ footer em { font: italic 400 15px var(--f-serif); text-transform: none; letter-s
 <script>
 (() => {
 'use strict';
-
-/* ───────── config ───────── */
-const LINKS = {
-  instagram: ''   // ← paste your Instagram URL here, e.g. 'https://instagram.com/yourhandle'
-};
 
 const $  = (s, r = document) => r.querySelector(s);
 const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
@@ -960,10 +975,6 @@ const vsrc = f => `<source src="videos/${f}" type="video/mp4"><source src="${LIV
 
 /* ───────── small bits ───────── */
 $('#yr').textContent = new Date().getFullYear();
-$$('[data-link="instagram"]').forEach(a => {
-  if (LINKS.instagram) { a.href = LINKS.instagram; a.target = '_blank'; a.rel = 'noopener'; }
-  else { a.classList.add('is-placeholder'); a.title = 'Instagram link coming soon'; a.setAttribute('aria-disabled', 'true'); a.addEventListener('click', e => e.preventDefault()); }
-});
 (document.fonts && document.fonts.ready ? document.fonts.ready : Promise.resolve()).then(() => requestAnimationFrame(() => document.body.classList.add('hero-ready')));
 setTimeout(() => document.body.classList.add('hero-ready'), 1600);   // never leave the hero hidden
 
@@ -1038,6 +1049,7 @@ $$('.media').forEach(m => wireMedia(m));
 (() => {
   const peek = $('#peek'); if (!peek || !fine) return;
   const pimg = $('img', peek);
+  const showPeek = name => { const u = shotSrc(name); if (pimg.dataset.name === name) return; pimg.dataset.name = name; pimg.removeAttribute('data-fb'); pimg.style.display = ''; pimg.src = u; };
   let tx = 0, ty = 0, x = 0, y = 0, live = false;
   const loop = () => {
     x += (tx - x) * .16; y += (ty - y) * .16;
@@ -1046,7 +1058,7 @@ $$('.media').forEach(m => wireMedia(m));
   };
   document.addEventListener('pointermove', e => { tx = e.clientX + 30; ty = e.clientY - 110; });
   $$('.row').forEach(r => {
-    r.addEventListener('pointerenter', () => { pimg.src = shotSrc(PROJ[r.dataset.open].poster); peek.classList.add('on'); if (!live) { live = true; x = tx; y = ty; requestAnimationFrame(loop); } });
+    r.addEventListener('pointerenter', () => { showPeek(PROJ[r.dataset.open].poster); peek.classList.add('on'); if (!live) { live = true; x = tx; y = ty; requestAnimationFrame(loop); } });
     r.addEventListener('pointerleave', () => { peek.classList.remove('on'); live = false; });
   });
 })();
@@ -1115,6 +1127,72 @@ $$('.media').forEach(m => wireMedia(m));
       else if (!e.shiftKey && document.activeElement === lastEl) { e.preventDefault(); first.focus(); }
     }
   });
+})();
+
+/* ───────── custom scroll rail: drag, click, section markers ───────── */
+(() => {
+  const rail = $('#rail'); if (!rail) return;
+  const thumb = $('.rail-thumb', rail), ticks = $('.rail-ticks', rail), nav = $('#nav');
+  const stops = [['home', 'Home'], ['work', 'Work'], ['about', 'About'], ['contact', 'Contact']];
+  const wide = matchMedia('(min-width: 761px)');
+  let railH = 0, thumbH = 44, maxScroll = 1, on = false, queued = false, drag = null;
+
+  const paint = () => {
+    queued = false;
+    const f = Math.min(1, Math.max(0, window.scrollY / maxScroll));
+    thumb.style.transform = `translateY(${(f * (railH - thumbH)).toFixed(1)}px)`;
+    rail.dataset.tone = nav ? nav.dataset.tone : 'dark';
+  };
+  const measure = () => {
+    if (!on) return;
+    railH = rail.clientHeight;
+    const vh = window.innerHeight, docH = document.documentElement.scrollHeight;
+    maxScroll = Math.max(1, docH - vh);
+    thumbH = Math.max(44, Math.min(railH, railH * vh / docH));
+    thumb.style.height = thumbH + 'px';
+    ticks.innerHTML = '';
+    stops.forEach(([id, label]) => {
+      const el = document.getElementById(id); if (!el) return;
+      const top = Math.max(0, el.getBoundingClientRect().top + window.scrollY - (id === 'home' ? 0 : 20));
+      const t = document.createElement('div');
+      t.className = 'rail-tick'; t.dataset.s = id;
+      t.style.top = (Math.min(1, top / maxScroll) * (railH - thumbH) + thumbH / 2).toFixed(1) + 'px';
+      t.innerHTML = `<i></i><span>${label}</span>`;
+      ticks.appendChild(t);
+    });
+    paint();
+  };
+  const request = () => { if (!queued) { queued = true; requestAnimationFrame(paint); } };
+  const apply = () => { on = fine && wide.matches; document.documentElement.classList.toggle('has-rail', on); measure(); };
+
+  window.addEventListener('scroll', request, { passive: true });
+  window.addEventListener('resize', () => requestAnimationFrame(measure));
+  window.addEventListener('load', measure);
+  if (window.ResizeObserver) new ResizeObserver(() => requestAnimationFrame(measure)).observe(document.body);   // lazy images change the page height
+  wide.addEventListener('change', apply);
+
+  thumb.addEventListener('pointerdown', e => {
+    drag = { y: e.clientY, top: window.scrollY };
+    rail.classList.add('drag'); document.documentElement.style.scrollBehavior = 'auto';
+    thumb.setPointerCapture(e.pointerId); e.preventDefault();
+  });
+  thumb.addEventListener('pointermove', e => {
+    if (!drag) return;
+    const travel = Math.max(1, railH - thumbH);
+    window.scrollTo(0, drag.top + (e.clientY - drag.y) * (maxScroll / travel));
+  });
+  const end = () => { if (!drag) return; drag = null; rail.classList.remove('drag'); document.documentElement.style.scrollBehavior = ''; };
+  thumb.addEventListener('pointerup', end); thumb.addEventListener('pointercancel', end);
+
+  rail.addEventListener('pointerdown', e => {
+    if (e.target.closest('.rail-thumb')) return;
+    const tick = e.target.closest('.rail-tick');
+    if (tick) { const el = document.getElementById(tick.dataset.s); if (el) el.scrollIntoView({ behavior: reduce ? 'auto' : 'smooth' }); return; }
+    const r = rail.getBoundingClientRect();
+    const f = (e.clientY - r.top - thumbH / 2) / Math.max(1, railH - thumbH);
+    window.scrollTo({ top: Math.min(1, Math.max(0, f)) * maxScroll, behavior: reduce ? 'auto' : 'smooth' });
+  });
+  apply();
 })();
 
 })();
