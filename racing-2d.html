@@ -27,10 +27,10 @@
     <a class="link" href="#decision">Read design notes ↓</a>
 
   </div>
-  <video class="reel" controls playsinline preload="none" poster="images/racer-chicane.jpg" src="videos/ai-racer.mp4" aria-label="Autonomous 2D Racing Agent 2D prototype gameplay"></video>
+  <video class="reel" controls playsinline preload="none" poster="images/racer-chicane.jpg" src="videos/ai-racer.mp4" aria-label="Autonomous 2D Racing Agent gameplay"></video>
   <div class="credits">
     <p><strong>Prakhar Bhatnagar · Team lead, game design &amp; AI design</strong></p>
-    <p>Video of the 2D prototype &middot; Unity 6 &middot; ML-Agents · PPO</p>
+    <p>Top-down racing simulation &middot; Unity 6 &middot; ML-Agents · PPO</p>
   </div>
   <section class="flow" id="decision">
     <h2>How the agent learns</h2>
@@ -55,7 +55,7 @@
     </section>
     <section class="d-sec wide">
       <h2>How I tuned the racing line</h2>
-      <p>We trained our drivers using reinforcement learning (RL) with Proximal Policy Optimization (PPO). I used the same three rules in 2D and 3D. Crashes carried a heavy penalty, faster laps earned larger rewards, and a run reset if the driver missed my target lap time.</p>
+      <p>We trained our drivers using reinforcement learning (RL) with Proximal Policy Optimization (PPO). Crashes carried a heavy penalty, faster laps earned larger rewards, and a run reset if the driver missed my target lap time.</p>
       <p>On the oval, holding the throttle down worked well. In a chicane, lifting off early could give the driver a better line through the second turn and a faster lap overall.</p>
     </section>
     <section class="d-sec wide">
