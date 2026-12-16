@@ -111,7 +111,7 @@ if (nav) {
         player.querySelector('a').href = box.href
         film.setAttribute('aria-label',title+' gameplay')
         film.poster = box.querySelector('img').src
-        film.src = 'videos/'+article.id+'.mp4'
+        film.src = box.dataset.film || 'videos/'+article.id+'.mp4'
         player.style.setProperty('--ratio',box.dataset.ratio || 16/9)
         player.showModal()
         zoom(false)

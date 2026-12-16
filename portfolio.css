@@ -464,3 +464,6 @@ body:has(dialog[open]) { overflow:hidden }
   .player { width:min(94vw,calc((95dvh - 58px) * var(--ratio))) }
   .player footer { display:none }
 }
+
+.reel[src$="racer-3d.mp4"] { aspect-ratio:1920/980 }
+.reel[src$="ai-racer.mp4"] { aspect-ratio:1920/964 }

@@ -4,81 +4,110 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI Racer — Prakhar Bhatnagar</title>
-<meta name="description" content="I led a team of three from a 2D prototype to a 3D race. I designed the circuits in Unity Splines, tuned the handling and trained an opponent who could consistently beat me.">
+<meta name="description" content="I led a team of three, designed the tracks in Unity Splines and tuned the handling. Here, four of my best AI drivers race each other on the mountain circuit.">
 <meta name="theme-color" content="#101F22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="race.css">
 <script defer src="portfolio.js"></script>
 </head>
-<body class="light">
+<body class="light race">
 <header class="detail-bar">
   <a class="mark" href="index.html">PRAKHAR<i>.</i></a>
   <a class="link" href="index.html#ai-racer">← Back to games</a>
 </header>
-<main class="detail-in">
-  <p class="eyebrow d-eyebrow">02 / Racing simulation</p>
-  <h1 class="d-title">AI Racer</h1>
-  <p class="scope">College capstone &middot; Team of 3 &middot; 2 months</p>
-  <p class="d-lead">I led a team of three from a 2D prototype to a 3D race. I designed the circuits in Unity Splines, tuned the handling and trained an opponent who could consistently beat me.</p>
-  <div class="links">
-
-    <a class="link" href="#decision">Read design notes ↓</a>
-
-  </div>
-  <video class="reel" controls playsinline preload="none" poster="images/racer-chicane.jpg" src="videos/ai-racer.mp4" aria-label="AI Racer 2D prototype gameplay"></video>
-  <div class="credits">
-    <p><strong>Prakhar Bhatnagar · Team lead, game design &amp; AI design</strong></p>
-    <p>Video of the 2D prototype &middot; Unity 6 &middot; ML-Agents · PPO</p>
-  </div>
-  <section class="flow" id="decision">
-    <h2>How the agent learns</h2>
-    <ol><li>Sense the track</li><li>Choose steering and throttle</li><li>Score progress</li><li>Update the policy</li></ol>
+<main>
+  <section class="start">
+    <img src="images/racer-gameplay.png" alt="Four cars heading into a bend on the mountain circuit">
+    <div class="intro">
+      <span class="eyebrow">02 / 3D racing simulation</span>
+      <h1>AI <em>Racer</em></h1>
+      <p>Four of my best AI drivers go head-to-head on the mountain circuit.</p>
+      <a class="btn" href="videos/racer-3d.mp4" id="watch">&#9654; Watch mountain race <span>2:37</span></a>
+      <a class="link" href="#decision">Design notes &darr;</a>
+    </div>
   </section>
-  <div class="d-cols">
-    <section class="d-sec">
-      <h2>2D / Why was crashing worth it?</h2>
-      <p>At around 1.5 million training steps, our agent drove fast on the oval but kept taking wall penalties in tight chicanes. It could earn enough from speed to make a collision worthwhile.</p>
-      <h3>Teaching the car to lift off</h3>
-      <p>We adjusted the speed reward so that high throttle was less attractive at sharp steering angles. We also gave the agent a better view of the sides of the track.</p>
-      <p>We tested both tracks in both directions. Razor was one of our 2D drivers.</p>
+  <div class="pit">
+    <p><b>My role</b>Team lead &middot; Track design &amp; handling</p>
+    <p><b>College capstone</b>3 people &middot; 2 months across both projects</p>
+    <p><b>Tools</b>Unity Splines &middot; ML-Agents &middot; PPO</p>
+  </div>
+  <div class="detail-in">
+    <section class="split" id="decision">
+      <div>
+        <span class="eyebrow">01 / Handling</span>
+        <h2>One bend sets up <em>the next.</em></h2>
+        <p>I wanted the nose of the car to respond as soon as I turned the wheel. I tuned the front end for sharp turn-in, then built a string of tight bends in Unity Splines to test it.</p>
+        <p>Enter the first bend too fast and the car runs wide. By the time the road changes direction, there’s little room left to steer.</p>
+      </div>
+      <figure class="lines">
+        <svg viewBox="0 0 460 250" role="img" aria-label="Illustration of a controlled line through two bends and a fast entry that runs wide at the first exit">
+          <path id="road" d="M-20 203 H97 C228 203 126 48 246 48 S280 193 401 193 H480" fill="none" stroke="#376466" stroke-width="77"/>
+          <use href="#road" stroke="#183b3d" stroke-width="68"/>
+          <use href="#road" stroke="#ffffff45" stroke-width="2" stroke-dasharray="9 10"/>
+          <path class="fast" d="M0 188 H100 C240 188 156 21 282 32 Q339 39 358 94" stroke="#f07855" stroke-dasharray="8 5"/>
+          <path class="steady" d="M0 218 H75 C186 218 169 64 236 64 S293 209 403 209 H460" stroke="#d5d96b"/>
+          <text x="46" y="162">TURN 01</text><text x="357" y="146">TURN 02</text>
+        </svg>
+        <figcaption><span>Controlled entry</span><span>Too fast</span></figcaption>
+      </figure>
     </section>
-    <section class="d-sec">
-      <h2>What Razor could sense</h2>
-      <p>I planned training across parallel layouts with different widths, straights and hairpins. The goal was to teach the car to read a corner even when the layout changed.</p>
-      <dl class="rules">
-        <dt>Observations</dt><dd>Rays detect walls and checkpoints. The agent also gets its speed, turn rate, distance and angle to the next checkpoint, and previous steering input.</dd>
-        <dt>Continuous controls</dt><dd>The agent chooses how far to steer and how much to accelerate or brake at each step.</dd>
-        <dt>Initial reward plan</dt><dd>Give one point per checkpoint in order, subtract one and end the run on a wall collision, and charge a small time penalty each step.</dd>
+    <section class="split duel">
+      <div>
+        <span class="eyebrow">02 / Head-to-head test</span>
+        <h2>Tanisha <em>vs. me</em></h2>
+        <p>On a tighter circuit, I raced a separate agent I call Tanisha. I wanted to see how well she could link the bends. She kept beating me, and I never saw her crash in those races.</p>
+        <div class="drivers"><span>Tanisha &middot; Yellow car</span><span>Me &middot; Black car</span></div>
+      </div>
+      <video class="reel" controls playsinline preload="none" poster="images/racer-result.png" src="videos/tanisha.mp4" aria-label="My race against Tanisha in the yellow car"></video>
+    </section>
+    <section class="workshop">
+      <span class="eyebrow">03 / Behind the scenes</span>
+      <h2>Finding the <em>racing line</em></h2>
+      <p>We used reinforcement learning (RL) with Proximal Policy Optimization (PPO) in both 2D and 3D. I wanted the agents to learn when to brake, where to turn in and how early they could accelerate out of a corner.</p>
+      <dl class="race-rules">
+        <div><dt>Crash penalty</dt><dd>I gave crashes a heavy penalty so taking a bend too fast could cost more than it gained.</dd></div>
+        <div><dt>Lap reward</dt><dd>The faster an agent finished a lap, the more reward it earned. Slowing down for one bend could pay off at the finish line.</dd></div>
+        <div><dt>Time limit</dt><dd>I set a target lap time. If the agent took too long, the run reset. Driving cautiously all the way around was no longer enough.</dd></div>
       </dl>
-    </section>
-    <section class="d-sec">
-      <h2>3D / A sharper turn-in</h2>
-      <p>I wanted the nose of the car to respond as soon as I turned the wheel. I tuned the handling around a strong front end and used Unity Splines to build a circuit with one tight turn after another.</p>
-      <p>On that layout, the exit of one corner sets up the next. A driver who carries too much speed into the first bend has little room to correct.</p>
-    </section>
-    <section class="d-sec">
-      <h2>Racing Tanisha</h2>
-      <p>Dread was one of our 3D agents. The driver I raced went unnamed during development. I call her Tanisha now.</p>
-      <p>After tuning her driving, I took the controls of the other car on my twisty circuit. Tanisha kept beating me, and I never saw her crash in those races.</p>
-    </section>
-    <section class="d-sec wide">
-      <h2>Inside the 2D prototype</h2>
       <div class="d-gallery">
-        <a class="d-shot" href="images/racer-chicane.jpg"><span class="frame"><img src="images/racer-chicane.jpg" loading="lazy" alt="AI Racer — Technical chicane circuit"></span><span class="cap">Technical chicane circuit</span></a>
-        <a class="d-shot" href="images/racer-oval.jpg"><span class="frame"><img src="images/racer-oval.jpg" loading="lazy" alt="AI Racer — High-speed oval"></span><span class="cap">High-speed oval</span></a>
-        <a class="d-shot" href="images/racer-sensors.jpg"><span class="frame"><img src="images/racer-sensors.jpg" loading="lazy" alt="AI Racer — Ray sensors in the Unity editor"></span><span class="cap">Ray sensors in the Unity editor</span></a>
-        <a class="d-shot" href="images/racer-tensorboard.jpg"><span class="frame"><img src="images/racer-tensorboard.jpg" loading="lazy" alt="AI Racer — TensorBoard training metrics"></span><span class="cap">TensorBoard training metrics</span></a>
+        <a class="d-shot" href="images/racer-track.png"><span class="frame"><img src="images/racer-track.png" loading="lazy" alt="The circuit layout in Unity Splines"></span><span class="cap">The circuit layout in Unity Splines</span></a>
+        <a class="d-shot" href="images/racer-raycast.png"><span class="frame"><img src="images/racer-raycast.png" loading="lazy" alt="Sensor rays reaching the track boundaries"></span><span class="cap">Sensor rays reaching the track boundaries</span></a>
+        <a class="d-shot" href="images/racer-training.gif"><span class="frame"><img src="images/racer-training.gif" loading="lazy" alt="Parallel training runs in Unity"></span><span class="cap">Parallel training runs in Unity</span></a>
+        <a class="d-shot" href="images/racer-result.png"><span class="frame"><img src="images/racer-result.png" loading="lazy" alt="Tanisha pulls ahead on my test circuit"></span><span class="cap">Tanisha pulls ahead on my test circuit</span></a>
       </div>
     </section>
-  </div>
   <div class="d-links">
     <a class="link" href="linkedout.html">Next / LinkedOut →</a>
 
+    <a class="link" href="racing-2d.html">View the 2D project &rarr;</a>
     <a class="link" href="index.html#contact">Contact</a>
   </div>
+  </div>
 </main>
+<dialog class="player" aria-labelledby="mountain">
+  <header><span id="mountain">Mountain circuit / Four AI drivers</span><button type="button" aria-label="Close video" autofocus>&times;</button></header>
+  <video playsinline controls preload="none" src="videos/racer-3d.mp4"></video>
+</dialog>
+<script>
+  const raceDialog = document.querySelector('.player')
+  const raceVideo = raceDialog.querySelector('video')
+  document.querySelector('#watch').onclick = event => {
+    if (!raceDialog.showModal || event.ctrlKey || event.metaKey || event.shiftKey) return
+    event.preventDefault()
+    raceDialog.showModal()
+    raceVideo.play().catch(() => {})
+  }
+  raceDialog.onclick = event => {
+    if (event.target === raceDialog || event.target.closest('button')) raceDialog.close()
+  }
+  raceDialog.onclose = () => raceVideo.pause()
+  document.addEventListener('play', event => {
+    for (const video of document.querySelectorAll('video')) if (video !== event.target) video.pause()
+  }, true)
+</script>
 <dialog class="lightbox" aria-label="Enlarged screenshot">
   <button class="lb-close" autofocus>Close ×</button>
   <img alt="">

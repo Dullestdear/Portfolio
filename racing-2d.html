@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Autonomous 2D Racing Agent — Prakhar Bhatnagar</title>
+<meta name="description" content="I led a team of three and designed the controls and rewards for a top-down racing agent. The challenge was getting the same driver through a fast oval and a tight chicane.">
+<meta name="theme-color" content="#101F22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+<script defer src="portfolio.js"></script>
+</head>
+<body class="light">
+<header class="detail-bar">
+  <a class="mark" href="index.html">PRAKHAR<i>.</i></a>
+  <a class="link" href="index.html#experiments">← Back to games</a>
+</header>
+<main class="detail-in">
+  <p class="eyebrow d-eyebrow">05 / Reinforcement learning</p>
+  <h1 class="d-title">Autonomous 2D Racing Agent</h1>
+  <p class="scope">College capstone &middot; Team of 3 &middot; 1 month</p>
+  <p class="d-lead">I led a team of three and designed the controls and rewards for a top-down racing agent. The challenge was getting the same driver through a fast oval and a tight chicane.</p>
+  <div class="links">
+
+    <a class="link" href="#decision">Read design notes ↓</a>
+
+  </div>
+  <video class="reel" controls playsinline preload="none" poster="images/racer-chicane.jpg" src="videos/ai-racer.mp4" aria-label="Autonomous 2D Racing Agent 2D prototype gameplay"></video>
+  <div class="credits">
+    <p><strong>Prakhar Bhatnagar · Team lead, game design &amp; AI design</strong></p>
+    <p>Video of the 2D prototype &middot; Unity 6 &middot; ML-Agents · PPO</p>
+  </div>
+  <section class="flow" id="decision">
+    <h2>How the agent learns</h2>
+    <ol><li>Sense the track</li><li>Choose steering and throttle</li><li>Score progress</li><li>Update the policy</li></ol>
+  </section>
+  <div class="d-cols">
+    <section class="d-sec">
+      <h2>Why was crashing worth it?</h2>
+      <p>At around 1.5 million training steps, our agent drove fast on the oval but kept taking wall penalties in tight chicanes. It could earn enough from speed to make a collision worthwhile.</p>
+      <h3>Teaching the car to lift off</h3>
+      <p>We adjusted the speed reward so that high throttle was less attractive at sharp steering angles. We also gave the agent a better view of the sides of the track.</p>
+      <p>We tested Razor and our other 2D drivers on both tracks in both directions.</p>
+    </section>
+    <section class="d-sec">
+      <h2>What Razor could sense</h2>
+      <p>I planned training across parallel layouts with different widths, straights and hairpins. The goal was to teach the car to read a corner even when the layout changed.</p>
+      <dl class="rules">
+        <dt>Observations</dt><dd>Rays detect walls and checkpoints. The agent also gets its speed, turn rate, distance and angle to the next checkpoint, and previous steering input.</dd>
+        <dt>Continuous controls</dt><dd>The agent chooses how far to steer and how much to accelerate or brake at each step.</dd>
+        <dt>Checkpoint order</dt><dd>The agent earned progress rewards by passing checkpoints in sequence.</dd>
+      </dl>
+    </section>
+    <section class="d-sec wide">
+      <h2>How I tuned the racing line</h2>
+      <p>We trained our drivers using reinforcement learning (RL) with Proximal Policy Optimization (PPO). I used the same three rules in 2D and 3D. Crashes carried a heavy penalty, faster laps earned larger rewards, and a run reset if the driver missed my target lap time.</p>
+      <p>On the oval, holding the throttle down worked well. In a chicane, lifting off early could give the driver a better line through the second turn and a faster lap overall.</p>
+    </section>
+    <section class="d-sec wide">
+      <h2>Training circuits and telemetry</h2>
+      <div class="d-gallery">
+        <a class="d-shot" href="images/racer-chicane.jpg"><span class="frame"><img src="images/racer-chicane.jpg" loading="lazy" alt="Autonomous 2D Racing Agent — Technical chicane circuit"></span><span class="cap">Technical chicane circuit</span></a>
+        <a class="d-shot" href="images/racer-oval.jpg"><span class="frame"><img src="images/racer-oval.jpg" loading="lazy" alt="Autonomous 2D Racing Agent — High-speed oval"></span><span class="cap">High-speed oval</span></a>
+        <a class="d-shot" href="images/racer-sensors.jpg"><span class="frame"><img src="images/racer-sensors.jpg" loading="lazy" alt="Autonomous 2D Racing Agent — Ray sensors in the Unity editor"></span><span class="cap">Ray sensors in the Unity editor</span></a>
+        <a class="d-shot" href="images/racer-tensorboard.jpg"><span class="frame"><img src="images/racer-tensorboard.jpg" loading="lazy" alt="Autonomous 2D Racing Agent — TensorBoard training metrics"></span><span class="cap">TensorBoard training metrics</span></a>
+      </div>
+    </section>
+  </div>
+  <div class="d-links">
+    <a class="link" href="ar-stealth.html">Next / Hand-Tracked Stealth FPS →</a>
+
+    <a class="link" href="index.html#contact">Contact</a>
+  </div>
+</main>
+<dialog class="lightbox" aria-label="Enlarged screenshot">
+  <button class="lb-close" autofocus>Close ×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+</body>
+</html>
