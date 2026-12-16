@@ -96,9 +96,10 @@ if (nav) {
   for (const box of document.querySelectorAll('.media')) {
     const video = box.querySelector('video')
     const article = box.closest('article')
-    const title = article.querySelector('h3').textContent
+    const clip = box.dataset.clip
+    const title = article.querySelector('h3').textContent + (clip ? ' / ' + clip : '')
     if (player.showModal) {
-      box.querySelector('.media-tag').textContent = '▶ Watch gameplay'
+      box.querySelector('.media-tag').textContent = '▶ Watch ' + (clip || 'gameplay')
       box.setAttribute('aria-label','Watch '+title+' gameplay')
       box.setAttribute('aria-haspopup','dialog')
       box.onclick = e => {

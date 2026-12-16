@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Autonomous 2D Racing AI — Prakhar Bhatnagar</title>
-<meta name="description" content="I led our college capstone team and designed the game and racing agent. My teammates designed the environment. Our goal was to train one agent to drive different circuits.">
+<title>AI Racer — Prakhar Bhatnagar</title>
+<meta name="description" content="I led a team of three from a 2D prototype to a 3D race. I designed the circuits in Unity Splines, tuned the handling and trained an opponent who could consistently beat me.">
 <meta name="theme-color" content="#101F22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -15,37 +15,37 @@
 <body class="light">
 <header class="detail-bar">
   <a class="mark" href="index.html">PRAKHAR<i>.</i></a>
-  <a class="link" href="index.html#experiments">← Back to games</a>
+  <a class="link" href="index.html#ai-racer">← Back to games</a>
 </header>
 <main class="detail-in">
-  <p class="eyebrow d-eyebrow">04 / Racing simulation</p>
-  <h1 class="d-title">Autonomous 2D Racing AI</h1>
-  <p class="scope">Team capstone · 1 month</p>
-  <p class="d-lead">I led our college capstone team and designed the game and racing agent. My teammates designed the environment. Our goal was to train one agent to drive different circuits.</p>
+  <p class="eyebrow d-eyebrow">02 / Racing simulation</p>
+  <h1 class="d-title">AI Racer</h1>
+  <p class="scope">College capstone &middot; Team of 3 &middot; 2 months</p>
+  <p class="d-lead">I led a team of three from a 2D prototype to a 3D race. I designed the circuits in Unity Splines, tuned the handling and trained an opponent who could consistently beat me.</p>
   <div class="links">
 
     <a class="link" href="#decision">Read design notes ↓</a>
 
   </div>
-  <video class="reel" controls playsinline preload="none" poster="images/racer-chicane.jpg" src="videos/ai-racer.mp4" aria-label="Autonomous 2D Racing AI gameplay"></video>
+  <video class="reel" controls playsinline preload="none" poster="images/racer-chicane.jpg" src="videos/ai-racer.mp4" aria-label="AI Racer 2D prototype gameplay"></video>
   <div class="credits">
     <p><strong>Prakhar Bhatnagar · Team lead, game design &amp; AI design</strong></p>
-    <p>Unity 6 · ML-Agents · PPO</p>
+    <p>Video of the 2D prototype &middot; Unity 6 &middot; ML-Agents · PPO</p>
   </div>
   <section class="flow" id="decision">
-    <h2>Training loop</h2>
+    <h2>How the agent learns</h2>
     <ol><li>Sense the track</li><li>Choose steering and throttle</li><li>Score progress</li><li>Update the policy</li></ol>
   </section>
   <div class="d-cols">
     <section class="d-sec">
-      <h2>Why did the agent accept a crash?</h2>
+      <h2>2D / Why was crashing worth it?</h2>
       <p>At around 1.5 million training steps, our agent drove fast on the oval but kept taking wall penalties in tight chicanes. It could earn enough from speed to make a collision worthwhile.</p>
       <h3>Teaching the car to lift off</h3>
       <p>We adjusted the speed reward so that high throttle was less attractive at sharp steering angles. We also gave the agent a better view of the sides of the track.</p>
-      <p>We tested both tracks in both directions. Our final model, Reaper, beat the previous lap record by roughly half a second.</p>
+      <p>We tested both tracks in both directions. Razor was one of our 2D drivers.</p>
     </section>
     <section class="d-sec">
-      <h2>My agent design</h2>
+      <h2>What Razor could sense</h2>
       <p>I planned training across parallel layouts with different widths, straights and hairpins. The goal was to teach the car to read a corner even when the layout changed.</p>
       <dl class="rules">
         <dt>Observations</dt><dd>Rays detect walls and checkpoints. The agent also gets its speed, turn rate, distance and angle to the next checkpoint, and previous steering input.</dd>
@@ -53,18 +53,28 @@
         <dt>Initial reward plan</dt><dd>Give one point per checkpoint in order, subtract one and end the run on a wall collision, and charge a small time penalty each step.</dd>
       </dl>
     </section>
+    <section class="d-sec">
+      <h2>3D / A sharper turn-in</h2>
+      <p>I wanted the nose of the car to respond as soon as I turned the wheel. I tuned the handling around a strong front end and used Unity Splines to build a circuit with one tight turn after another.</p>
+      <p>On that layout, the exit of one corner sets up the next. A driver who carries too much speed into the first bend has little room to correct.</p>
+    </section>
+    <section class="d-sec">
+      <h2>Racing Tanisha</h2>
+      <p>Dread was one of our 3D agents. The driver I raced went unnamed during development. I call her Tanisha now.</p>
+      <p>After tuning her driving, I took the controls of the other car on my twisty circuit. Tanisha kept beating me, and I never saw her crash in those races.</p>
+    </section>
     <section class="d-sec wide">
-      <h2>In pictures</h2>
+      <h2>Inside the 2D prototype</h2>
       <div class="d-gallery">
-        <a class="d-shot" href="images/racer-chicane.jpg"><span class="frame"><img src="images/racer-chicane.jpg" loading="lazy" alt="Autonomous 2D Racing AI — Technical chicane circuit"></span><span class="cap">Technical chicane circuit</span></a>
-        <a class="d-shot" href="images/racer-oval.jpg"><span class="frame"><img src="images/racer-oval.jpg" loading="lazy" alt="Autonomous 2D Racing AI — High-speed oval"></span><span class="cap">High-speed oval</span></a>
-        <a class="d-shot" href="images/racer-sensors.jpg"><span class="frame"><img src="images/racer-sensors.jpg" loading="lazy" alt="Autonomous 2D Racing AI — Ray sensors in the Unity editor"></span><span class="cap">Ray sensors in the Unity editor</span></a>
-        <a class="d-shot" href="images/racer-tensorboard.jpg"><span class="frame"><img src="images/racer-tensorboard.jpg" loading="lazy" alt="Autonomous 2D Racing AI — TensorBoard training metrics"></span><span class="cap">TensorBoard training metrics</span></a>
+        <a class="d-shot" href="images/racer-chicane.jpg"><span class="frame"><img src="images/racer-chicane.jpg" loading="lazy" alt="AI Racer — Technical chicane circuit"></span><span class="cap">Technical chicane circuit</span></a>
+        <a class="d-shot" href="images/racer-oval.jpg"><span class="frame"><img src="images/racer-oval.jpg" loading="lazy" alt="AI Racer — High-speed oval"></span><span class="cap">High-speed oval</span></a>
+        <a class="d-shot" href="images/racer-sensors.jpg"><span class="frame"><img src="images/racer-sensors.jpg" loading="lazy" alt="AI Racer — Ray sensors in the Unity editor"></span><span class="cap">Ray sensors in the Unity editor</span></a>
+        <a class="d-shot" href="images/racer-tensorboard.jpg"><span class="frame"><img src="images/racer-tensorboard.jpg" loading="lazy" alt="AI Racer — TensorBoard training metrics"></span><span class="cap">TensorBoard training metrics</span></a>
       </div>
     </section>
   </div>
   <div class="d-links">
-    <a class="link" href="ar-stealth.html">Next / Hand-Tracked Stealth FPS →</a>
+    <a class="link" href="linkedout.html">Next / LinkedOut →</a>
 
     <a class="link" href="index.html#contact">Contact</a>
   </div>
