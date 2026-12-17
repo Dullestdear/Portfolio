@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Shift of the Dead — Prakhar Bhatnagar</title>
+<meta name="description" content="How Prakhar Bhatnagar turned a grid movement assignment into a real-time survival game with one step per wave. Watch the trailer and download the game design document.">
+<meta name="theme-color" content="#101F22">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,500&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="portfolio.css">
+<script defer src="portfolio.js"></script>
+</head>
+<body class="light">
+<header class="detail-bar">
+  <a class="mark" href="index.html">PRAKHAR<i>.</i></a>
+  <a class="link" href="index.html#shift-of-the-dead">← Back to games</a>
+</header>
+<main class="detail-in">
+  <p class="eyebrow d-eyebrow">01 / Real-time grid survival</p>
+  <h1 class="d-title">Shift of the Dead</h1>
+  <p class="scope">Solo &middot; 15 days &middot; Unity 6 for PC</p>
+  <p class="d-lead">How much tension can I get from a single step? In the first wave you can fire twelve times but move only once. Do you spend that step to line up a shot or save it for an escape?</p>
+  <div class="links">
+    <a class="link" href="#decision">Read design notes &darr;</a>
+    <a class="link" href="Shift-of-the-Dead-GDD.pdf" download>Download GDD (PDF, 10 pages) &darr;</a>
+  </div>
+  <video class="reel" controls playsinline preload="none" poster="images/shift-yard.png" src="videos/shift-of-the-dead.mp4" aria-label="Shift of the Dead trailer"></video>
+  <div class="credits">
+    <p><strong>Prakhar Bhatnagar &middot; Game design, arena layout, interface and visual direction</strong></p>
+    <p>Characters by Polygon Blacksmith and Supercyan. Interface assets from Bloodlines UI, UX Flat Icons and Skymon.</p>
+  </div>
+  <section class="flow">
+    <h2>Gameplay loop</h2>
+    <ol><li>Read four approaches</li><li>Choose when to move</li><li>Clear the wave</li><li>Pick one of three perks</li></ol>
+  </section>
+  <div class="d-cols">
+    <section class="d-sec">
+      <h2>What I kept from an old assignment</h2>
+      <p>I reopened a programming assignment that had two working systems, grid movement and A* enemy pathfinding. My first pitch put a squad on that grid and rewarded players for getting everyone out alive.</p>
+      <h3>One survivor, one step</h3>
+      <p>I tried letting enemies move only after the player. That gave me time to plan, but I could wait forever. I cut the squad to one survivor and let the infected keep moving. Now an escape route can close while you think.</p>
+    </section>
+    <section class="d-sec" id="decision">
+      <h2>Why I cut scavenging</h2>
+      <p>I originally scattered equipment around the yard. Walking to a pickup spent the same step I wanted players to weigh against a possible escape.</p>
+      <p>I moved upgrades to the break between waves. Ammo refills, health carries over and the last close call gives you a reason to favour one card.</p>
+      <h3>What nearly got you?</h3>
+      <p>Quick Feet buys a second step. Brawler helps when the last round is gone. Shockwave gives you a reason to let the infected bunch up.</p>
+    </section>
+    <section class="d-sec wide">
+      <h2>From the first grid to the perk draft</h2>
+      <div class="d-gallery">
+        <a class="d-shot" href="images/shift-early.png"><span class="frame"><img src="images/shift-early.png" loading="lazy" alt="The early grid made it easier to compare arrival times."></span><span class="cap">The early grid made it easier to compare arrival times.</span></a>
+        <a class="d-shot" href="images/shift-perks.png"><span class="frame"><img src="images/shift-perks.png" loading="lazy" alt="After wave two, the recorded run took Shockwave over Quick Feet and Brawler."></span><span class="cap">After wave two, the recorded run took Shockwave over Quick Feet and Brawler.</span></a>
+      </div>
+    </section>
+    <section class="d-sec">
+      <h2>Making a missed shot matter</h2>
+      <p>A projected aiming line drifted away from the cursor in the isometric view. I removed it and separated movement from aim. One WASD press spends a step. A blocked move costs nothing.</p>
+      <p>Visible rounds stop at the first enemy they hit. Moving sideways can open a firing lane. Even with no steps left, you can still turn and shoot.</p>
+    </section>
+    <section class="d-sec">
+      <h2>When the closest enemy can wait</h2>
+      <p>Walkers and Runners arrive at different times. A Tank takes five base hits, so focusing on it can leave another side exposed.</p>
+      <p>Wave two adds a Charger that winds up before a burst. Wave three adds a Husk that absorbs part of the first hit. In wave four, a distant Screamer can speed up an entire group. Suddenly the nearest target has competition.</p>
+    </section>
+    <section class="d-sec wide">
+      <h2>Reading the yard</h2>
+      <div class="d-gallery">
+        <a class="d-shot" href="images/shift-aim.png"><span class="frame"><img src="images/shift-aim.png" loading="lazy" alt="Wave one. No steps remain, but the survivor can still aim."></span><span class="cap">Wave one. No steps remain, but the survivor can still aim.</span></a>
+        <a class="d-shot" href="images/shift-threats.png"><span class="frame"><img src="images/shift-threats.png" loading="lazy" alt="Wave four. A blue Husk approaches from the left as a Runner closes from the right."></span><span class="cap">Wave four. A blue Husk approaches from the left as a Runner closes from the right.</span></a>
+      </div>
+      <h3>Giving the fight more screen space</h3>
+      <p>I reduced the arena from 30 &times; 30 to 20 &times; 20 so the corners stayed visible. I moved the military detailing into the yard and stripped the heavy frames and enemy labels out of the interface.</p>
+      <div class="d-gallery">
+        <a class="d-shot" href="images/shift-old-hud.png"><span class="frame"><img src="images/shift-old-hud.png" loading="lazy" alt="Before. Framed counters and floating labels compete with the action."></span><span class="cap">Before. Framed counters and floating labels compete with the action.</span></a>
+        <a class="d-shot" href="images/shift-hud.png"><span class="frame"><img src="images/shift-hud.png" loading="lazy" alt="After. The empty-ammo prompt replaces the round count at the edge of the screen."></span><span class="cap">After. The empty-ammo prompt replaces the round count at the edge of the screen.</span></a>
+      </div>
+    </section>
+    <section class="d-sec wide">
+      <h2>Fourteen rounds left</h2>
+      <p>My scripted Unity run ended on wave five with fourteen rounds and one step unused. The recording shows the loss. It cannot tell me whether a player would have spotted a way out.</p>
+      <div class="d-gallery">
+        <a class="d-shot" href="images/shift-yard.png"><span class="frame"><img src="images/shift-yard.png" loading="lazy" alt="Six infected remain. The survivor has one step left."></span><span class="cap">Six infected remain. The survivor has one step left.</span></a>
+        <a class="d-shot" href="images/shift-report.png"><span class="frame"><img src="images/shift-report.png" loading="lazy" alt="Four waves cleared, 26 eliminations and four upgrades in the scripted run."></span><span class="cap">Four waves cleared, 26 eliminations and four upgrades in the scripted run.</span></a>
+      </div>
+      <h3>What I would test next</h3>
+      <p>I would log open neighbouring tiles, blocked inputs and unused steps at death. If players overlook open routes, I would test a subtle tile cue. If every route closes too early, I would adjust enemy arrival times.</p>
+    </section>
+  </div>
+  <div class="d-links">
+    <a class="link" href="ghostly-rides.html">Next / Ghostly Rides &rarr;</a>
+    <a class="link" href="Shift-of-the-Dead-GDD.pdf" download>Download GDD &darr;</a>
+    <a class="link" href="index.html#contact">Contact</a>
+  </div>
+</main>
+<dialog class="lightbox" aria-label="Enlarged screenshot">
+  <button class="lb-close" autofocus>Close ×</button>
+  <img alt="">
+  <p></p>
+</dialog>
+</body>
+</html>

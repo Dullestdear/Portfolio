@@ -467,3 +467,12 @@ body:has(dialog[open]) { overflow:hidden }
 
 .reel[src$="racer-3d.mp4"] { aspect-ratio:1920/980 }
 .reel[src$="ai-racer.mp4"] { aspect-ratio:1920/964 }
+
+#shift-of-the-dead .media .shot { object-position:center }
+#shift-of-the-dead + #ghostly-rides { background:var(--teal) }
+#shift-of-the-dead + #ghostly-rides .p1-copy { background:var(--ink) }
+@media(min-width:961px){
+  .leaves > a:first-child:nth-last-child(5) { grid-column:1/-1; display:grid; grid-template-columns:1fr 1fr; column-gap:clamp(30px,4vw,60px);align-items:end }
+  .leaves > a:first-child:nth-last-child(5) img { grid-row:1/3 }
+  .leaves > a:first-child:nth-last-child(5) h3 { align-self:start }
+}

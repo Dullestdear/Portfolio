@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Game Designer — Prakhar Bhatnagar</title>
-<meta name="description" content="Games and design notes by Prakhar Bhatnagar. Play Ghostly Rides and LinkedOut, or explore enemy patterns in Astro Blitz.">
+<meta name="description" content="Games and design notes by Prakhar Bhatnagar. Explore Shift of the Dead, read its game design document and play Ghostly Rides and LinkedOut.">
 <meta name="theme-color" content="#101F22">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -57,8 +57,8 @@
       <p class="hero-name">Prakhar Bhatnagar</p>
 
       <p class="hero-roles">Game Designer</p>
-      <h1>What if the car<br>you’re dodging<br>is your <em>next ride?</em></h1>
-      <p class="hero-sub">I’m Prakhar. I design games around decisions like when to switch cars in <a href="ghostly-rides.html">Ghostly Rides</a> and what to post before the clock runs out in <a href="linkedout.html">LinkedOut</a>.</p>
+      <h1>Twelve shots.<br>One step.<br><em>When do you move?</em></h1>
+      <p class="hero-sub">I’m Prakhar. I design games around decisions like when to spend your only step in <a href="shift-of-the-dead.html">Shift of the Dead</a> or switch cars in <a href="ghostly-rides.html">Ghostly Rides</a>.</p>
       <div class="hero-cta">
         <a class="btn btn-coral" href="#work">Explore games
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12h15M13 6l6 6-6 6"/></svg></a>
@@ -69,18 +69,18 @@
     </div>
 
     <div class="hero-art">
-      <a href="ghostly-rides.html" aria-label="Explore Ghostly Rides" class="poster" id="poster">
+      <a href="shift-of-the-dead.html" aria-label="Explore Shift of the Dead" class="poster" id="poster">
         <svg class="sticker" viewBox="0 0 100 100" aria-hidden="true">
           <circle cx="50" cy="50" r="49" fill="#D5D96B"/>
           <g class="spin"><path id="ring" d="M50 50 m-35 0 a35 35 0 1 1 70 0 a35 35 0 1 1 -70 0" fill="none"/>
             <text><textPath href="#ring" textLength="212" lengthAdjust="spacing">GAME DESIGN · PLAYTEST · </textPath></text></g>
           <circle cx="50" cy="50" r="9" fill="#F07855"/>
         </svg>
-        <div class="poster-frame"><img src="images/ghostly-gameplay.jpg" alt="Ghostly Rides: a blue car driving a dark forest highway at night" decoding="async"></div>
-        <div class="print-b"><img src="images/linkedout-gameplay.jpg" alt="LinkedOut office" decoding="async"></div>
+        <div class="poster-frame"><img src="images/shift-yard.png" alt="Survivor surrounded in the quarantine yard" decoding="async"></div>
+        <div class="print-b"><img src="images/shift-perks.png" alt="Shift of the Dead upgrade choices" decoding="async"></div>
         <p class="fig">
           <svg viewBox="0 0 64 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 40 C 22 42, 46 30, 57 7 M57 7 l-10 4 M57 7 l1 11"/></svg>
-          <span>fig. 01 — the road at 2&nbsp;a.m.</span>
+          <span>fig. 01 — one step left</span>
         </p>
       </a>
     </div>
@@ -89,10 +89,29 @@
 </section>
 <section class="work-intro dark" id="work" data-nav="dark" data-spy="work">
   <div class="wrap"><h2 class="h-lg">Selected <em>games</em></h2>
-    <p>Three solo games and a racing capstone I led with two teammates.</p></div>
+    <p>Four solo games and a racing capstone I led with two teammates.</p></div>
 </section>
-<article class="sec p1 dark" id="ghostly-rides" data-nav="dark" data-spy="work">
+<article class="sec p1 dark" id="shift-of-the-dead" data-nav="dark" data-spy="work">
   <div class="big-num" aria-hidden="true">01</div>
+  <div class="wrap p1-grid">
+    <a href="shift-of-the-dead.html" class="media" data-ratio="1.7777777777777777" data-clip="trailer" aria-label="View Shift of the Dead design breakdown">
+      <img class="shot" src="images/shift-yard.png" alt="Shift of the Dead gameplay" loading="lazy">
+      <video src="videos/shift-of-the-dead-preview.mp4" muted playsinline preload="none" aria-hidden="true"></video>
+      <span class="media-tag">View breakdown →</span>
+    </a>
+    <div class="p1-copy rv">
+      <span class="eyebrow badge">01 / Solo · 15 days</span>
+      <h3>Shift of the Dead</h3>
+      <p class="genre">Real-time grid survival</p>
+      <p>One step can open a firing lane or get you out of a corner. Spend it early and you have to survive the rest of the wave where you stand.</p>
+      <ul class="stack"><li>Combat</li><li>Encounter design</li><li>Progression</li></ul>
+      <div class="links"><a class="link" href="shift-of-the-dead.html">Design breakdown →</a><a class="link" href="Shift-of-the-Dead-GDD.pdf" download>Download GDD &darr;</a></div>
+    </div>
+
+  </div>
+</article>
+<article class="sec p1 dark" id="ghostly-rides" data-nav="dark" data-spy="work">
+  <div class="big-num" aria-hidden="true">02</div>
   <div class="wrap p1-grid">
     <a href="ghostly-rides.html" class="media" data-ratio="2.2535211267605635" aria-label="View Ghostly Rides design breakdown">
       <img class="shot" src="images/ghostly-gameplay.jpg" alt="Ghostly Rides gameplay" loading="lazy">
@@ -100,7 +119,7 @@
       <span class="media-tag">View breakdown →</span>
     </a>
     <div class="p1-copy rv">
-      <span class="eyebrow badge">01 / Solo · 2 months</span>
+      <span class="eyebrow badge">02 / Solo · 2 months</span>
       <h3>Ghostly Rides</h3>
       <p class="genre">Arcade survival driving</p>
       <p>Watch for blinking headlights. Possess the right car and you can ram through traffic. Pick a time bomb and you’ll need another ride fast.</p>
@@ -111,11 +130,11 @@
   </div>
 </article>
 <article class="sec p2 light cut-a" id="ai-racer" data-nav="light" data-spy="work">
-  <div class="big-num" aria-hidden="true">02</div>
+  <div class="big-num" aria-hidden="true">03</div>
   <div class="wrap p2-grid">
 
     <div class="p2-copy rv">
-      <span class="eyebrow ">02 / Team lead &middot; 3 people &middot; 3D</span>
+      <span class="eyebrow ">03 / Team lead &middot; 3 people &middot; 3D</span>
       <h3>AI Racer</h3>
       <p class="genre">3D racing simulation</p>
       <p>Four of my best AI drivers race each other on a mountain circuit I designed in Unity Splines. I tuned the cars for sharp turn-in through the bends.</p>
@@ -130,11 +149,11 @@
   </div>
 </article>
 <article class="sec p2 dark cut-b" id="linkedout" data-nav="dark" data-spy="work">
-  <div class="big-num" aria-hidden="true">03</div>
+  <div class="big-num" aria-hidden="true">04</div>
   <div class="wrap p2-grid">
 
     <div class="p2-copy rv">
-      <span class="eyebrow ">03 / Solo · 5 days</span>
+      <span class="eyebrow ">04 / Solo · 5 days</span>
       <h3>LinkedOut</h3>
       <p class="genre">A two-minute office satire</p>
       <p>Help Bob Sharma turn a neglected plant and a trip to the water cooler into a career-defining post before the workday ends.</p>
@@ -149,7 +168,7 @@
   </div>
 </article>
 <article class="sec p3 jade cut-b" id="astro-blitz" data-nav="dark" data-spy="work">
-  <div class="big-num" aria-hidden="true">04</div>
+  <div class="big-num" aria-hidden="true">05</div>
   <div class="wrap p3-grid">
     <a href="astro-blitz.html" class="media" data-ratio="1.7967741935483872" aria-label="View Astro Blitz design breakdown">
       <img class="shot" src="images/astro-gameplay.jpg" alt="Astro Blitz gameplay" loading="lazy">
@@ -157,7 +176,7 @@
       <span class="media-tag">View breakdown →</span>
     </a>
     <div class="p3-copy rv">
-      <span class="eyebrow badge">04 / Solo · 1 month</span>
+      <span class="eyebrow badge">05 / Solo · 1 month</span>
       <h3>Astro Blitz</h3>
       <p class="genre">Side-scrolling arcade shooter</p>
       <p>The longer you survive, the higher your score. Shake off pursuing jets and think twice before shooting an alien that sprays bullets in eight directions.</p>
@@ -172,24 +191,29 @@
   <div class="wrap">
     <h2 class="h-lg">Design <em class="serif">notebook</em></h2>
     <div class="leaves">
+      <a href="shift-of-the-dead.html#decision">
+        <img loading="lazy" src="images/shift-perks.png" alt="">
+        <span class="eyebrow">01 / Shift of the Dead</span>
+        <h3>Why did I cut scavenging? &#8599;</h3>
+      </a>
       <a href="ghostly-rides.html#decision">
         <img loading="lazy" src="images/ghostly-vehicles.jpg" alt="">
-        <span class="eyebrow">01 / Ghostly Rides</span>
+        <span class="eyebrow">02 / Ghostly Rides</span>
         <h3>Why did I add trucks? ↗</h3>
       </a>
       <a href="ai-racer.html#decision">
         <img loading="lazy" src="images/racer-track.png" alt="">
-        <span class="eyebrow">02 / AI Racer</span>
+        <span class="eyebrow">03 / AI Racer</span>
         <h3>How did I test the handling? &#8599;</h3>
       </a>
       <a href="linkedout.html#decision">
         <img loading="lazy" src="images/linkedout-notebook.jpg" alt="">
-        <span class="eyebrow">03 / LinkedOut</span>
+        <span class="eyebrow">04 / LinkedOut</span>
         <h3>What makes an office painting worth 512 connections? ↗</h3>
       </a>
       <a href="astro-blitz.html#decision">
         <img loading="lazy" src="images/astro-enemies.jpg" alt="">
-        <span class="eyebrow">04 / Astro Blitz</span>
+        <span class="eyebrow">05 / Astro Blitz</span>
         <h3>When should you hold your fire? ↗</h3>
       </a>
     </div>
